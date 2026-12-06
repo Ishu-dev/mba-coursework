@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090D">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DAY ZERO</title>
+<link rel="stylesheet" href="/play.css">
+</head>
+<body>
+<div id="app" class="app">
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand"><i class="brand-mark" aria-hidden="true"></i><span>DAY ZERO</span></div>
+    <div class="top-right">
+      <span class="team-chip" id="teamChip" hidden></span>
+      <span class="net" id="net" title="Connection"><i class="net-dot" aria-hidden="true"></i><span class="net-label" id="netLabel">LIVE</span></span>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="status" aria-live="polite">
+    <i class="banner-spin" aria-hidden="true"></i><span id="bannerText">Reconnecting</span>
+  </div>
+
+  <main class="screens" id="screens">
+
+    <section class="screen screen-center active" id="s-connecting" aria-label="Connecting">
+      <div class="conn-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h1 class="conn-title">DAY ZERO</h1>
+      <p class="conn-text" id="connText">Connecting to the game</p>
+      <p class="conn-sub mono" id="connSub"></p>
+      <button class="btn-quiet" id="connChange" type="button" hidden>Enter a different code</button>
+    </section>
+
+    <section class="screen" id="s-nocode" aria-label="Enter game code">
+      <p class="kicker">Join the game</p>
+      <h1 class="title">Enter the game code</h1>
+      <p class="lede">It is on the projector, next to the QR code.</p>
+      <form class="code-form" id="codeForm" autocomplete="off">
+        <input class="code-input mono" id="codeInput" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="CODE" aria-label="Game code">
+        <button class="btn-primary" type="submit">Join</button>
+      </form>
+    </section>
+
+    <section class="screen" id="s-pick" aria-label="Pick your team">
+      <p class="kicker" id="pickKicker">Placement season</p>
+      <h1 class="title" id="pickTitle">Pick your team</h1>
+      <p class="lede" id="pickLede">Nobody sees your name. The big screen shows where you walk.</p>
+      <div class="team-list" id="teamList"></div>
+      <p class="footnote" id="pickNote">You can switch until the game starts.</p>
+    </section>
+
+    <section class="screen" id="s-lobby" aria-label="Your team">
+      <div class="id-card" id="idCard">
+        <div class="id-row mono"><span>Batch of 2027</span><span id="idRoom"></span></div>
+        <div class="id-main">
+          <div class="id-bird" id="idBird"></div>
+          <div>
+            <p class="id-kicker mono">You're a</p>
+            <h1 class="id-name" id="idName"></h1>
+          </div>
+        </div>
+        <div class="id-row id-foot mono"><span id="idCount"></span><span id="idShape"></span></div>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n mono">01</span><span>Each week a situation lands on the projector.</span></li>
+        <li><span class="step-n mono">02</span><span>Walk into a place to vote. Your team's majority becomes its move.</span></li>
+        <li><span class="step-n mono">03</span><span>Nobody sees your name. The big screen shows where you walk.</span></li>
+        <li><span class="step-n mono">04</span><span>The board counts shortlists. Day Zero hands out the offers.</span></li>
+      </ol>
+      <div class="waiting mono"><i class="pulse" aria-hidden="true"></i><span id="lobbyWait">Waiting for the presenter to start</span></div>
+      <button class="btn-quiet" id="switchBtn" type="button">Switch team</button>
+    </section>
+
+    <section class="screen" id="s-brief" aria-label="Briefing">
+      <p class="kicker">Briefing</p>
+      <h1 class="title">How it works</h1>
+      <ol class="rules">
+        <li><span class="step-n mono">01</span><div><b id="ruleWeeks">Five weeks to Day Zero.</b><span>Each week, one situation and four moves.</span></div></li>
+        <li><span class="step-n mono">02</span><div><b>Nobody sees your name.</b><span>The big screen shows where you walk. Your team's majority becomes its move, and a tie goes to a coin toss.</span></div></li>
+        <li><span class="step-n mono">03</span><div><b>The board counts shortlists.</b><span>Most shortlists on Day Zero gets the most offers and the best CTC.</span></div></li>
+        <li><span class="step-n mono">04</span><div><b>You can always leave.</b><span>Every week has a way out.</span></div></li>
+      </ol>
+      <div class="you-are" id="briefTeam"></div>
+    </section>
+
+    <section class="screen" id="s-week" aria-label="This week">
+      <article class="memo">
+        <div class="memo-head">
+          <div>
+            <div class="memo-org mono">PlaceCom &middot; Memo</div>
+            <div class="memo-clock mono" id="memoClock"></div>
+          </div>
+          <div class="stamp" id="memoStamp"><span class="stamp-small" id="memoStampLabel">Week</span><span class="stamp-num" id="memoWeek"></span></div>
+        </div>
+        <h2 class="memo-title" id="memoTitle"></h2>
+        <p class="memo-body" id="memoBody"></p>
+        <div class="memo-foot mono" id="memoFoot"></div>
+      </article>
+      <p class="day-status" id="weekDayStatus" hidden></p>
+      <p class="hint mono"><i class="pulse" aria-hidden="true"></i>Voting opens on your phone in a moment</p>
+    </section>
+
+    <section class="screen" id="s-vote" aria-label="Vote">
+      <div class="vote-head">
+        <div class="vh-text">
+          <p class="kicker" id="voteKicker"></p>
+          <h1 class="vh-title" id="voteTitle"></h1>
+        </div>
+        <div class="timer" id="timer">
+          <span class="timer-num mono" id="timerNum">0:30</span>
+          <span class="timer-label mono">left</span>
+        </div>
+      </div>
+      <div class="timebar" aria-hidden="true"><i id="timeFill"></i></div>
+      <p class="day-status" id="voteDayStatus" hidden></p>
+      <p class="vote-status" id="voteStatus" aria-live="polite"></p>
+      <div class="options" id="options"></div>
+      <div class="leave-wrap" id="leaveWrap">
+        <div class="or mono"><span>or</span></div>
+        <button class="leave" id="leaveBtn" type="button">
+          <span class="leave-text">
+            <span class="leave-label" id="leaveLabel">Leave the process</span>
+            <span class="leave-effect mono" id="leaveEffect"></span>
+          </span>
+          <span class="leave-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- week and voting when walk.js (DZWalk) is available: a walkable corridor on top, chips below -->
+    <section class="screen walk-screen" id="s-walk" aria-label="This week">
+      <div class="walk-host" id="walkHost"></div>
+      <div class="emotes" id="emotes" role="group" aria-label="Emotes for the big screen"></div>
+      <div class="walk-bar">
+        <p class="kicker walk-kicker" id="wKicker"></p>
+        <div class="timer small" id="wTimer"><span class="timer-num mono" id="wTimerNum"></span></div>
+      </div>
+      <div class="timebar" aria-hidden="true"><i id="wTimeFill"></i></div>
+      <p class="day-status" id="wDayStatus" hidden></p>
+      <div class="walk-week" id="wWeek">
+        <h2 class="walk-title" id="wTitle"></h2>
+        <p class="walk-body" id="wBody"></p>
+        <p class="hint mono"><i class="pulse" aria-hidden="true"></i>The doors open when voting starts</p>
+      </div>
+      <div class="walk-vote" id="wVote" hidden>
+        <p class="vote-status" id="wVoteStatus" aria-live="polite"></p>
+        <div class="chips" id="chips"></div>
+        <button class="chip-leave" id="wLeave" type="button">
+          <span class="chip-leave-label" id="wLeaveLabel">Leave the process</span>
+          <span class="leave-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-result" aria-label="This week's result">
+      <div class="result-wait" id="resultWait">
+        <p class="kicker" id="resWaitKicker"></p>
+        <h1 class="title">Look up.</h1>
+        <p class="lede">The board is resolving the week.</p>
+        <div class="conn-bars small" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="result-body" id="resultBody" hidden>
+        <p class="kicker" id="resKicker"></p>
+        <div class="res-card" id="resCard">
+          <div class="res-top mono"><span class="res-face" id="resTopFace"></span><span id="resTop">Your team chose</span></div>
+          <div class="res-choice">
+            <span class="res-letter mono" id="resLetter"></span>
+            <span class="res-label" id="resLabel"></span>
+          </div>
+          <div class="res-votes mono" id="resVotes"></div>
+          <div class="res-note" id="resNote" hidden></div>
+        </div>
+        <div class="res-you" id="resYou"></div>
+        <div class="res-delta" id="resDelta">
+          <span class="delta-num mono" id="deltaNum"></span>
+          <span class="delta-unit" id="deltaUnit"></span>
+        </div>
+        <div class="res-offers" id="resOffers" hidden></div>
+        <div class="standings" id="standings"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-outsider" aria-label="Outside the process">
+      <p class="kicker glitch" data-text="Outside the process">Outside the process</p>
+      <h1 class="title" id="outTitle">The board can't see you now.</h1>
+      <p class="lede">From out here you can see what it hides.</p>
+      <div class="panel">
+        <div class="panel-head mono"><span>Batch trust</span><span class="panel-val" id="trustVal"></span></div>
+        <div class="trust-bar" id="trustBar"></div>
+        <div class="hidden-table" id="hiddenTable"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head mono"><span>Whisper to the batch</span><span class="panel-val" id="whisperState"></span></div>
+        <div class="whispers" id="whispers"></div>
+        <p class="footnote" id="whisperNote">Your team gets one whisper a week. It lands in the batch chat on the projector.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="s-dayzero" aria-label="Day Zero">
+      <div class="lock">
+        <div class="lock-date mono" id="dzDate">Day Zero</div>
+        <div class="lock-time" id="dzTime">6:00</div>
+      </div>
+      <div class="notifs" id="notifs"></div>
+    </section>
+
+    <section class="screen warm-screen" id="s-flip" aria-label="How you played">
+      <p class="hand">How you played</p>
+      <div class="polaroid" id="pcard">
+        <div class="p-team" id="pTeam" hidden></div>
+        <div class="p-head">
+          <span class="p-suit" id="pSuit"></span>
+          <div>
+            <div class="p-label" id="pLabel"></div>
+            <div class="p-sub mono" id="pSub"></div>
+          </div>
+        </div>
+        <p class="p-blurb" id="pBlurb"></p>
+        <div class="p-bars" id="pBars"></div>
+        <p class="p-why" id="pWhy" hidden></p>
+        <p class="p-follow" id="pFollow"></p>
+      </div>
+      <p class="warm-note">Look up. The board has turned over.</p>
+    </section>
+
+    <section class="screen warm-screen" id="s-argue" aria-label="Finish the sentence">
+      <p class="hand">Finish the sentence</p>
+      <form class="argue-form" id="argueForm" autocomplete="off">
+        <label class="argue-lead" for="argueText">This game argues that&hellip;</label>
+        <textarea id="argueText" maxlength="90" rows="3" placeholder="...the board only counts what is easy to count" enterkeyhint="send"></textarea>
+        <div class="argue-meta mono"><span id="argueHint">Up to 90 characters</span><span id="argueCount">0/90</span></div>
+        <button class="btn-ink" id="argueSend" type="submit">Send to the projector</button>
+      </form>
+      <div class="argue-done" id="argueDone" hidden>
+        <p class="hand-sm">Sent.</p>
+        <p class="argue-quote" id="argueQuote"></p>
+        <p class="argue-done-text" id="argueDoneText">Look up. It will show on the projector.</p>
+        <button class="btn-quiet-ink" id="argueAgain" type="button">Write one more</button>
+      </div>
+    </section>
+
+    <section class="screen warm-screen" id="s-credits" aria-label="Thank you">
+      <p class="hand">Thank you for playing</p>
+      <h1 class="credits-title">DAY ZERO</h1>
+      <p class="credits-sub">BC-222 Inside Storytelling, Section B, Group 7</p>
+      <ul class="credits-names">
+        <li>Group member 1</li>
+        <li>Group member 2</li>
+        <li>Ishu Chaudhary</li>
+        <li>Group member 3</li>
+        <li>Group member 4</li>
+      </ul>
+      <p class="credits-note">IIM Calcutta, November 2026</p>
+    </section>
+
+    <section class="screen screen-center" id="s-watch" aria-label="Watch the projector">
+      <h1 class="title">Look up.</h1>
+      <p class="lede">The next part is on the projector.</p>
+    </section>
+
+    <section class="screen screen-center" id="s-fatal" aria-label="Error">
+      <h1 class="title">Something went wrong.</h1>
+      <p class="lede" id="fatalText">Reload this page to rejoin. Your team and vote are kept.</p>
+      <button class="btn-primary" type="button" onclick="location.reload()">Reload</button>
+    </section>
+
+  </main>
+</div>
+<noscript><div class="noscript">DAY ZERO needs JavaScript. Turn it on and reload this page.</div></noscript>
+<script src="/net.js"></script>
+<script src="/content.js"></script>
+<script src="/walk.js"></script>
+<!-- pixel animals (round 5). Optional: until the file exists this 404s and play.js falls back to emoji -->
+<script src="/sprites.js" onerror="this.remove()"></script>
+<script src="/map.js"></script>
+<script src="/play.js"></script>
+</body>
+</html>

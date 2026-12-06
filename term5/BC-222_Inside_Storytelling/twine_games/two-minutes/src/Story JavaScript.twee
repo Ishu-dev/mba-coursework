@@ -1,0 +1,53 @@
+:: Story JavaScript [script]
+/* Two Minutes: endings tracker. Saves found endings in this browser only. */
+(function () {
+  var KEY = 'twominutes.endings.v2';
+  var ALL = [
+    ['comfort', 'Comfort Food Again', 'Earn trust back on every night, even when it costs share.'],
+    ['nostalgia', 'Nostalgia Without Faith', 'Do some of the right things.'],
+    ['nobody', 'The Brand Nobody Defends', 'Lose the public and the market.'],
+    ['number', 'The Number Went Up', 'Win every quarter. Ignore the hidden score.'],
+    ['forever', 'Two Minutes Forever', 'Let the clock decide. More than once.'],
+    ['walk', "Someone Else's Two Minutes", 'Leave.'],
+    ['home', 'Home By Two', 'Leave, after keeping someone close.'],
+    ['lab', 'The Lab That Found Lead', 'Turn an old enemy into a witness, and keep going back.']
+  ];
+  function get() {
+    try { var a = JSON.parse(window.localStorage.getItem(KEY)); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function put(a) { try { window.localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  var current = null;
+  function render(el) {
+    var found = get();
+    var html = '<div class="et-head">ENDINGS FOUND ' + found.length + ' / ' + ALL.length +
+      (found.length ? '' : ' &middot; NONE YET') + '</div><div class="et-grid">';
+    ALL.forEach(function (e) {
+      var on = found.indexOf(e[0]) >= 0;
+      html += '<div class="et ' + (on ? 'on' : 'off') + (e[0] === current ? ' now' : '') + '"><b>' +
+        (on ? e[1] : '???') + '</b>' + (on ? '' : e[2]) + '</div>';
+    });
+    el.innerHTML = html + '</div>';
+  }
+  function scan() {
+    var nodes = document.querySelectorAll('[data-ending]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.getAttribute('data-logged')) continue;
+      el.setAttribute('data-logged', '1');
+      var id = el.getAttribute('data-ending');
+      current = id;
+      var a = get();
+      if (a.indexOf(id) < 0) { a.push(id); put(a); el.classList.add('new-ending'); }
+    }
+    var ts = document.querySelectorAll('.endings-tracker');
+    for (var j = 0; j < ts.length; j++) {
+      if (ts[j].getAttribute('data-filled')) continue;
+      ts[j].setAttribute('data-filled', '1');
+      if (!document.querySelector('[data-ending]')) current = null;
+      render(ts[j]);
+    }
+  }
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();

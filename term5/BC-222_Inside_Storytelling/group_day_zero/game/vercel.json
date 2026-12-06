@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/p", "destination": "/play.html" }],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+}

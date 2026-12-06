@@ -1,0 +1,769 @@
+:: Timer [system] {"position":"100,700"}
+{(set: $left to 120)
+<div class="clock"><div class="clock-top"><span class="clock-label">DECIDE IN</span> |clk>[<span class="time">2:00</span>]</div><div class="track">|bar>[<div class="fill" style="width:100%"></div>]</div></div>
+(live: 1s)[
+(set: $left to it - 1)
+(if: $left < 0)[(set: $left to 0)]
+(set: _m to (floor: $left / 60))
+(set: _s to $left - (_m * 60))
+(set: _pad to "")
+(if: _s < 10)[(set: _pad to "0")]
+(set: _cls to "time")
+(if: $left <= 20)[(set: _cls to "time urgent")]
+(replace: ?clk)[(print: '<span class="' + _cls + '">' + (str: _m) + ':' + _pad + (str: _s) + '</span>')]
+(replace: ?bar)[(print: '<div class="fill" style="width:' + (str: $left / 1.2) + '%"></div>')]
+(if: $left <= 0)[(stop:)(set: $timeouts to it + 1)(go-to: $timeout)]
+]}
+
+
+:: Share [system] {"position":"100,850"}
+{<div class="share"><div class="share-row"><span class="share-label">MARKET SHARE</span><span class="share-num">$share%</span>(if: $dshare > 0)[<span class="delta up">+$dshare</span>](else-if: $dshare < 0)[<span class="delta down">$dshare</span>]<span class="share-trust">PUBLIC TRUST <i>hidden</i></span></div><div class="share-track">(print: '<div class="share-fill" style="width:' + (str: $share) + '%"></div>')</div></div>(set: $dshare to 0)}
+
+
+:: Noodle [system] {"position":"100,1000"}
+{(set: _mood to "nervous")
+(if: $trust >= 3)[(set: _mood to "happy")](else-if: $trust < 0)[(set: _mood to "wilt")]
+(set: _line to "")
+(if: _mood is "happy")[(set: _line to (either: "People are giving us a second look. Don't waste it.", "I can feel shelves missing me. In a good way.", "Whatever you did last time, they noticed.", "A kid made me at 2 AM yesterday and didn't google me first."))]
+(else-if: _mood is "nervous")[(set: _line to (either: "Everyone is staring at me. Do something.", "I was a two-minute snack. Now I'm a forty-minute news segment.", "Please pick fast. I'm getting soggy.", "Whatever you pick, pick it like you mean it."))]
+(else:)[(set: _line to (either: "Nobody makes me at 2 AM anymore.", "A kid called me 'the lead one' today.", "I think I'm going stale on purpose now.", "Even the tastemaker has stopped talking to me."))]
+<div class="noodle">(print: '<span class="av av-noodle-' + _mood + '"></span>')<div class="bubble"><b>NOODLE</b> (print: _line)</div></div>}
+
+
+
+:: Night 1 [real] {"position":"700,100"}
+{<div class="scene img-office"></div>
+(set: $timeout to "Committee 1")
+<div class="ticker"><span>BREAKING &middot; UP food safety lab reports lead at 17.2 ppm in Maggi samples, nearly seven times the 2.5 ppm limit &middot; "No added MSG" label questioned &middot; Centre asks FSSAI to investigate &middot; #MaggiBan trending &middot; BREAKING &middot; UP food safety lab reports lead at 17.2 ppm in Maggi samples &middot;</span></div>
+<div class="stamp">NIGHT ONE &middot; LATE MAY 2015 &middot; NESTLÉ INDIA HQ, GURGAON &middot; 11:42 PM</div>
+(display: "Share")
+(display: "Timer")
+<div class="desk">
+<p class="item"><span class="av av-legal"></span><span><b>LEGAL</b> 47 missed calls. 11:39 PM: "Say nothing." 11:40 PM: "Actually, say something." 11:41 PM: "Not that."</span></p>
+<p class="item"><span class="av av-anchor"></span><span><b>TV</b> On every channel, a mother pours a yellow packet into a dustbin in slow motion. Someone in the edit room has added violins.</span></p>
+<p class="item"><span class="av av-sales"></span><span><b>SALES</b> Distributors in Lucknow are refusing stock. A kirana in Kanpur has put up a handwritten sign: WE NEVER LIKED IT ANYWAY.</span></p>
+<p class="item"><span class="av av-labtech"></span><span><b>LAB</b> Your lab says the batch is fine. Their lab says it isn't. The country has already picked a lab.</span></p>
+<p class="item"><span class="av av-mom"></span><span><b>MOM</b> 11:38 PM: "Beta the TV is saying lead. Lead like pencil?? Should I throw the packets" |mom1>[<span class="reply">(link: "REPLY · costs 0:30")[(set: $left to it - 30)(replace: ?mom1)[<span class="reply">(link: "“It’s safe, Ma. Eat it.”")[(set: $m1 to "safe")(replace: ?mom1)[<span class="sent">Sent. Mom: "Okay." She does not eat it.</span>]] (link: "“I don’t know yet. Keep them aside till I do.”")[(set: $m1 to "honest")(set: $mom to it + 1)(replace: ?mom1)[<span class="sent">Sent. Mom: "Thank you for not lying to your mother." Then: "Are you eating properly?"</span>]]</span>]]</span>]</span></p>
+</div>
+(display: "Noodle")
+<div class="cards">
+<div class="card">[[DEFEND IT->Defend]]<small>"Our noodles are safe. We have the tests." Go on TV tonight.</small></div>
+<div class="card">[[PULL IT ALL->Recall]]<small>Every pack, every shelf, every state. Tonight, before anyone orders you to.</small></div>
+<div class="card">[[BLAME THE LAB->Blame]]<small>Question their equipment on national television.</small></div>
+</div>}
+
+
+
+:: Defend [real consequence] {"position":"400,300"}
+{<div class="scene img-press"></div>
+(set: $trust to it - 2)(set: $share to it - 8)(set: $dshare to -8)(set: $c1 to "defend")
+<div class="stamp">EARLY JUNE 2015 &middot; PRESS CONFERENCE, NEW DELHI</div>
+(display: "Share")
+<div class="desk">
+<p>You call a press conference and eat a bowl of Maggi on live television to prove it is safe.</p>
+<p>It works for eleven seconds. Then a reporter in the third row asks why you have only eaten half.</p>
+<p>Forty cameras swing to the bowl. The bowl has gone cold. So has the room.</p>
+</div>
+<div class="prompt">THE OTHER HALF</div>
+<div class="cards two">
+<div class="card">[[FINISH THE BOWL->Defend Finish]]<small>Eat every strand, slowly, looking straight at the third row.</small></div>
+<div class="card">[[PUT THE SPOON DOWN->Defend Admit]]<small>"Our tests say safe. Theirs say no. Until we know why, nobody should eat this. Including me."</small></div>
+</div>}
+
+
+:: Defend Finish [real consequence] {"position":"300,500"}
+{<div class="scene img-press z1"></div>
+(set: $trust to it - 1)(set: $share to it + 2)(set: $dshare to 2)(set: $f1 to "finish")
+<div class="stamp">EARLY JUNE 2015 &middot; EVERY PHONE IN INDIA</div>
+(display: "Share")
+<div class="desk">
+<p>You finish the bowl. Then, because nobody stops you, you ask for a second one.</p>
+<p>The clip is the most shared video in India that week. Someone sets it to a wedding song. "THE MAN WHO FINISHED THE BOWL" T-shirts go on sale in Sarojini Nagar and outsell the noodles.</p>
+<p>That evening, Delhi's own tests come back unsafe. Delhi bans Maggi. Other states follow within days.</p>
+<p>Mom, 9:14 PM: "Why are you eating like that on TV. People will think I didn't feed you."</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+:: Defend Admit [real consequence] {"position":"500,500"}
+{<div class="scene img-press hush"></div>
+(set: $trust to it + 2)(set: $share to it - 2)(set: $dshare to -2)(set: $f1 to "admit")
+<div class="stamp">EARLY JUNE 2015 &middot; THE SAME PRESS ROOM, SIX SECONDS LATER</div>
+(display: "Share")
+<div class="desk">
+<p>The room goes quiet in a way press rooms never do.</p>
+<p>The share price drops four percent before you reach the car. Legal sends a single message: "WHY."</p>
+<p>By morning, the clip of you saying "including me" is everywhere, and the comments are odd. Most of them are kind. The top one: "First time I've heard a company say it doesn't know something."</p>
+<p>Delhi's tests come back unsafe that evening, and the bans come anyway. You said it before they did.</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+:: Recall [real consequence] {"position":"700,300"}
+{<div class="scene img-furnace"></div>
+(set: $trust to it + 2)(set: $share to it - 14)(set: $dshare to -14)(set: $c1 to "recall")
+<div class="stamp">EARLY JUNE 2015 &middot; EVERY SHELF IN INDIA</div>
+(display: "Share")
+<div class="desk">
+<p>You pull everything. Trucks run all night collecting yellow packets from shops that never asked to give them back.</p>
+<p>The share price drops anyway. Three anchors on three channels ask the same question: "If they were innocent, why hide the noodles?"</p>
+<p>Now about 38,000 tonnes of noodles have to be destroyed, and someone has to decide how loudly.</p>
+</div>
+<div class="prompt">THE FURNACES</div>
+<div class="cards two">
+<div class="card">[[BURN THEM QUIETLY->Recall Quiet]]<small>Night shift, no cameras. Get it over with.</small></div>
+<div class="card">[[LET THEM FILM IT->Recall Film]]<small>Invite the press to the furnaces. Every packet, on camera.</small></div>
+</div>}
+
+
+:: Recall Quiet [real consequence] {"position":"600,500"}
+{<div class="scene img-furnace dark"></div>
+(set: $f1 to "quiet")
+<div class="stamp">JUNE 2015 &middot; A CEMENT PLANT, NIGHT SHIFT</div>
+(display: "Share")
+<div class="desk">
+<p>The packets go into the kilns at night. For a week, a small town downwind smells of tastemaker. Children there call it "masala fog." Two of them write a school essay about it and win a prize.</p>
+<p>Nobody saw you do it, so plenty of people decide you didn't. A WhatsApp forward claims the packets were "secretly relabelled and sent to Nepal." Your uncle forwards it to you with three question marks.</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+:: Recall Film [real consequence] {"position":"800,500"}
+{<div class="scene img-furnace z2"></div>
+(set: $trust to it + 1)(set: $share to it - 2)(set: $dshare to -2)(set: $f1 to "film")(set: $shown to true)
+<div class="stamp">JUNE 2015 &middot; A CEMENT PLANT, LIVE ON TV</div>
+(display: "Share")
+<div class="desk">
+<p>The press arrives expecting a statement. They get forty minutes of noodles going into fire.</p>
+<p>It is the most boring footage Indian television has ever aired, and every channel runs all forty minutes. One anchor says "that's a lot of noodles" under her breath, then apologises for going off script.</p>
+<p>A camera catches a worker saluting a single packet before it goes in. That frame becomes a meme, then a sticker, then a tattoo on at least one man in Pune.</p>
+<p>People don't trust you yet. They did watch, though.</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+:: Blame [real consequence] {"position":"1000,300"}
+{<div class="scene img-lab"></div>
+(set: $trust to it - 1)(set: $share to it - 10)(set: $dshare to -10)(set: $c1 to "blame")
+<div class="stamp">EARLY JUNE 2015 &middot; A GOVERNMENT LAB, UTTAR PRADESH</div>
+(display: "Share")
+<div class="desk">
+<p>You go on television and ask whether the state lab's machine was calibrated.</p>
+<p>The lab becomes famous overnight. School trips start visiting. The senior technician, Mr Verma, gets two marriage proposals on live TV and accepts neither.</p>
+<p>A crowdfunding campaign buys the lab a brand new machine. The new machine is very shiny. It finds lead too.</p>
+<p>Mr Verma sends your office a one-line letter: "Our door is open. Our machine is shiny."</p>
+</div>
+<div class="prompt">THE LETTER FROM THE LAB</div>
+<div class="cards two">
+<div class="card">[[GO AND APOLOGISE->Blame Sorry]]<small>In person. No cameras. Bring sweets.</small></div>
+<div class="card">[[SUE THE LAB->Blame Sue]]<small>Defamation. Make an example of them.</small></div>
+</div>}
+
+
+:: Blame Sorry [real consequence] {"position":"900,500"}
+{<div class="scene img-lab z1"></div>
+(set: $trust to it + 2)(set: $share to it - 1)(set: $dshare to -1)(set: $f1 to "sorry")(set: $labfriend to true)
+<div class="stamp">JUNE 2015 &middot; THE LAB, 7:10 AM</div>
+(display: "Share")
+<div class="desk">
+<p>You take the night train with two kilos of kaju katli and no press team.</p>
+<p>Mr Verma makes you wait forty minutes, which you deserve. Then he shows you the machine, the samples and the logbook, and walks you through every number. It takes three hours. You follow about half.</p>
+<p>At the door he says, "We test what we are given. Next time, give it to us first."</p>
+<p>Nobody films any of it. Two people in the lab tell their families. In Uttar Pradesh, that is how news travels.</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+:: Blame Sue [real consequence] {"position":"1100,500"}
+{<div class="scene img-lab hush"></div>
+(set: $trust to it - 2)(set: $f1 to "sue")
+<div class="stamp">JUNE 2015 &middot; A DISTRICT COURT</div>
+(display: "Share")
+<div class="desk">
+<p>Your lawyers file a defamation suit against a government food lab. Legal calls it "assertive." The internet calls it something else.</p>
+<p>The lab's fans crowdfund its legal fees in six hours and keep going. The surplus buys a second shiny machine.</p>
+<p>A cartoonist draws you as a giant fork chasing a test tube. It runs on the front page of four newspapers.</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+:: Committee 1 [real consequence timeout] {"position":"1300,300"}
+{<div class="scene img-committee"></div>
+(set: $trust to it - 1)(set: $share to it - 10)(set: $dshare to -10)(set: $c1 to "committee")
+<div class="stamp timeout-stamp"><span class="av av-committee"></span>TIME'S UP &middot; THE COMMITTEE DECIDED</div>
+(display: "Share")
+<div class="desk">
+<p>You took too long. The committee meets for nine hours in a room with no windows.</p>
+<p>At 8:51 AM it releases a fourteen-page statement. It uses "stakeholder" forty-one times and "sorry" zero times.</p>
+<p>A voice artist reads it on YouTube in the style of a cricket commentator. It gets more views than any Maggi ad ever made.</p>
+<p>You don't get a say in what happens next. That was the deal with the clock.</p>
+</div>
+<div class="cards one"><div class="card">[[THE BAN->The Ban]]</div></div>}
+
+
+
+:: The Ban [real interlude] {"position":"700,700"}
+{<div class="scene img-kirana"></div>
+(set: $share to it - 8)(set: $dshare to -8)
+<div class="ticker"><span>FSSAI orders recall and ban on all nine Maggi variants &middot; "unsafe and hazardous" &middot; Nestlé India challenges the ban in the Bombay High Court &middot; #WeMissYouToo &middot; FSSAI orders recall and ban on all nine Maggi variants &middot;</span></div>
+<div class="stamp">JUNE TO OCTOBER 2015 &middot; FIVE MONTHS WITHOUT MAGGI</div>
+(display: "Share")
+<div class="desk">
+<p>The national food regulator orders every Maggi variant off the shelves. The company goes to court and runs a social campaign called #WeMissYouToo. Rival brands fill the empty shelves within a week.</p>
+<p>(if: $f1 is "finish")["The Man Who Finished The Bowl" is now taught at a journalism school, in a module called Things To Avoid.](else-if: $f1 is "admit")[A columnist calls your press conference "the first honest sentence of the crisis." Your board calls it "the incident."](else-if: $f1 is "film")[You had already pulled everything, so the order reads like a formality. One headline: NESTLÉ OBEYS ITSELF.](else-if: $f1 is "quiet")[You had already pulled everything, so the order reads like a formality. The Nepal forward reaches its four millionth phone.](else-if: $f1 is "sorry")[The lab in Uttar Pradesh issues a two-line statement saying the company "has been cooperative." Coming from them, it reads like a medal.](else-if: $f1 is "sue")[The lab's legal fund now holds more money than your crisis budget. They have started a podcast.](else:)[Interns are still trying to work out what the committee's statement meant. One of them has started a podcast about it.]</p>
+<p>Hostels run a black market. A packet changes hands for the price of a movie ticket. A generation of students learns to cook rice.</p>
+<p>In August the Bombay High Court sets the ban aside and orders fresh tests at three labs. Everyone waits.</p>
+<p class="street">(if: $trust >= 2)[ON THE STREET: "They owned it. That counts for something."](else-if: $trust >= 0)[ON THE STREET: "Let's see what they do next."](else:)[ON THE STREET: "Banned, unbanned. I still don't believe them."]</p>
+</div>
+<div class="cards one"><div class="card">[[YOUR INBOX->The Letter]]</div></div>}
+
+
+:: The Letter [real interlude] {"position":"700,900"}
+{<div class="scene img-hostel zr"></div>
+<div class="stamp">AUGUST 2015 &middot; YOUR INBOX &middot; 30,412 UNREAD</div>
+<div class="desk">
+<p>Between the legal notices and one marriage proposal there is a handwritten letter, scanned and emailed.</p>
+<div class="letter">Respected Sir/Ma'am,<br><br>I am Tanvi, 2nd year, from a hostel in Joka. I have eaten Maggi the night before every exam since Class 9. I have never failed an exam. My end-terms start on Monday. I know it is banned. Is there any way.<br><br>Yours sincerely,<br>Tanvi<br><br>P.S. I am not joking.</div>
+</div>
+|letter>[<div class="prompt">ONE LETTER OUT OF 30,412</div>
+<div class="cards">
+<div class="card">(link: "SEND HER A PACKET")[(set: $tanvi to "smuggled")(replace: ?letter)[<div class="desk outcome"><p>You post one packet from a warehouse of recalled stock in a plain brown envelope, with no note. It is almost certainly illegal. It is the best you have felt all year.</p><p>Three days later: "Sir it worked. 71/100. I will not tell anyone." She will, eventually.</p></div><div class="cards one"><div class="card">[[NIGHT TWO->Night 2]]</div></div>]]<small>There are crates of it waiting to be destroyed. One won't be missed.</small></div>
+<div class="card">(link: "WRITE BACK HONESTLY")[(set: $tanvi to "ally")(replace: ?letter)[<div class="desk outcome"><p>You write four paragraphs: what their lab found, what yours found, and that you don't know yet why they differ. You attach your mother's poha recipe.</p><p>A week later: "Poha worked. 68/100. Your mother's recipe needs more lemon. Thank you for explaining. Nobody explains."</p></div><div class="cards one"><div class="card">[[NIGHT TWO->Night 2]]</div></div>]]<small>The ban, what you know, what you don't. Add your mother's poha recipe.</small></div>
+<div class="card">(link: "DON'T REPLY")[(set: $tanvi to "stranger")(replace: ?letter)[<div class="desk outcome"><p>You archive it with the other 30,411.</p><p>You never find out how her exams went. In 2030, you will.</p></div><div class="cards one"><div class="card">[[NIGHT TWO->Night 2]]</div></div>]]<small>30,412 unread. You can't answer everyone.</small></div>
+</div>]}
+
+
+
+:: Night 2 [real] {"position":"700,1100"}
+{<div class="scene img-office zr"></div>
+(set: $timeout to "Committee 2")
+<div class="ticker"><span>Court-ordered labs clear Maggi &middot; Relaunch expected &middot; Rival noodle brands report record sales &middot; Will India come back? &middot; Court-ordered labs clear Maggi &middot; Relaunch expected &middot;</span></div>
+<div class="stamp">NIGHT TWO &middot; NOVEMBER 2015 &middot; THE WAR ROOM &middot; 10:15 PM</div>
+(display: "Share")
+(display: "Timer")
+<div class="desk">
+<p class="item"><span class="av av-sales"></span><span><b>SALES</b> Factories are ready. Ten crore packets can hit the shelves within a week.</span></p>
+<p class="item"><span class="av av-comms"></span><span><b>MARKETING</b> "Nostalgia is our strongest asset. Let the packet do the talking."</span></p>
+(if: $labfriend)[<p class="item"><span class="av av-labtech"></span><span><b>MR VERMA</b> WhatsApp, 9:58 PM: "Heard you are coming back. Machine is free on Thursday."</span></p>](else-if: $f1 is "sue")[<p class="item"><span class="av av-labtech"></span><span><b>LAB</b> The lab you sued has sent a gift basket. It contains one packet of a rival noodle brand.</span></p>]
+<p class="item"><span class="av av-anchor"></span><span><b>TV</b> Four experts are arguing about noodles. None of them has cooked anything since 2009.</span></p>
+<p class="item"><span class="av av-mom"></span><span><b>MOM</b> 10:12 PM: "Is it safe now? Yes or no. Don't send me a PDF." |mom2>[<span class="reply">(link: "REPLY · costs 0:30")[(set: $left to it - 30)(replace: ?mom2)[<span class="reply">(link: "“Yes. I’ll come Sunday and cook it in front of you.”")[(set: $m2 to "visit")(set: $mom to it + 1)(replace: ?mom2)[<span class="sent">Sent. Mom: "Come for lunch. Bring nothing. Bring the noodles."</span>]] (link: "Send the 64-page lab report")[(set: $m2 to "pdf")(set: $mom to it - 1)(replace: ?mom2)[<span class="sent">Sent. Mom: "I said no PDF." Then: "Your father is reading it. He has questions about page 41."</span>]]</span>]]</span>]</span></p>
+</div>
+(display: "Noodle")
+<div class="cards">
+<div class="card">[[QUIET RETURN->Quiet]]<small>Back on the shelves. No fuss. Let nostalgia work.</small></div>
+<div class="card">[[GLASS KITCHENS->Glass]]<small>Cook and test it in malls, where anyone can watch.</small></div>
+<div class="card">[[FLASH SALE->Flash]]<small>Sell it online first. Make the return an event that sells out in minutes.</small></div>
+(if: $labfriend)[<div class="card unlocked">[[LET THE UP LAB TEST IT->Lab Test]]<small>The lab that found lead tests the comeback batch, on camera. Their call.</small></div>](else:)[<div class="card locked"><span class="lock">LOCKED</span><small>The people who found lead could vouch for you, if you had made peace with them.</small></div>]
+</div>}
+
+
+:: Quiet [real consequence] {"position":"400,1300"}
+{<div class="scene img-kirana zl"></div>
+(set: $trust to it - 1)(set: $share to it + 8)(set: $dshare to 8)(set: $c2 to "quiet")
+<div class="stamp">9 NOVEMBER 2015 &middot; A KIRANA STORE, PUNE</div>
+(display: "Share")
+<div class="desk">
+<p>The packets go back on the shelves without a word, as if they had only gone to the bathroom.</p>
+<p>Sales come back, though not all the way. A man in Pune buys three hundred packets and builds a small sofa out of them "in case they leave again." He sits on it for a local news interview, and the clip does numbers.</p>
+<p>The silence gets read two ways: as calm confidence, or as hoping everyone forgets. Most people pick the second.</p>
+</div>
+<div class="prompt">TWO IDEAS ON YOUR DESK</div>
+<div class="cards two">
+<div class="card">[[SPONSOR THE SOFA->Quiet Sofa]]<small>Sign the sofa man. Put him on tour. Nostalgia, with cushions.</small></div>
+<div class="card">[[A TEST RESULT ON EVERY PACKET->Quiet QR]]<small>Print a code on each packet that opens that batch's lab report. No ad, no announcement.</small></div>
+</div>}
+
+
+:: Quiet Sofa [real consequence] {"position":"300,1500"}
+{<div class="scene img-kirana zr"></div>
+(set: $trust to it - 1)(set: $share to it + 3)(set: $dshare to 3)(set: $f2 to "sofa")
+<div class="stamp">DECEMBER 2015 &middot; A MALL IN BENGALURU</div>
+(display: "Share")
+<div class="desk">
+<p>The sofa tours eleven malls. Children sit on it. Uncles photograph it. It gets its own Instagram account.</p>
+<p>By February, the noodles in the sofa are past their expiry date. A consumer forum in Chennai notices before your team does.</p>
+<p>A columnist calls the campaign "a sofa built over an unanswered question." Sales tick up anyway.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Quiet QR [real consequence] {"position":"500,1500"}
+{<div class="scene img-kirana z1"></div>
+(set: $trust to it + 2)(set: $share to it - 2)(set: $dshare to -2)(set: $f2 to "qr")(set: $qr to true)
+<div class="stamp">2016 &middot; THE BACK OF EVERY PACKET</div>
+(display: "Share")
+<div class="desk">
+<p>Every packet now carries a small square code. Scan it and you get that batch's lead test, the lab's name, and the date.</p>
+<p>Almost nobody scans it. The few who do are journalists, food bloggers and one retired chemist in Mysuru, who scans every packet he buys and logs it in a spreadsheet he calls "Still Fine."</p>
+<p>His blog has eleven readers. One of them works at a news channel.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Glass [real consequence] {"position":"700,1300"}
+{<div class="scene img-glass"></div>
+(set: $trust to it + 2)(set: $share to it - 4)(set: $dshare to -4)(set: $c2 to "glass")
+<div class="stamp">NOVEMBER 2015 &middot; TWELVE MALLS, SIX CITIES</div>
+(display: "Share")
+<div class="desk">
+<p>You build glass kitchens in shopping malls. Anyone can pick a packet off the shelf, watch it cooked, and watch it tested in a machine next to the stove.</p>
+<p>People queue for an hour to watch noodles boil. A couple gets engaged in front of the testing machine. A seven-year-old in Indore announces she will become a food safety scientist. Her parents are horrified.</p>
+<p>Three months in, rivals are still outselling you. The CFO brings a chart to the board. The chart has a cliff in it.</p>
+</div>
+<div class="prompt">THE CFO'S CHART</div>
+<div class="cards two">
+<div class="card">[[KEEP THE GLASS->Glass Keep]]<small>Six more months. Add four more cities.</small></div>
+<div class="card">[[SHUT IT DOWN->Glass Shut]]<small>You made your point. Save the quarter.</small></div>
+</div>}
+
+
+:: Glass Keep [real consequence] {"position":"600,1500"}
+{<div class="scene img-glass z1"></div>
+(set: $trust to it + 1)(set: $share to it - 4)(set: $dshare to -4)(set: $f2 to "keep")
+<div class="stamp">2016 &middot; PATNA, GUWAHATI, KOCHI, SURAT</div>
+(display: "Share")
+<div class="desk">
+<p>You keep the kitchens open and add four cities.</p>
+<p>The CFO stops coming to your meetings and sends a representative. The representative also looks worried.</p>
+<p>By month nine, mall managers are calling you, because the queues bring footfall. A school in Kochi starts field trips. The children leave knowing what a lead test is and asking for Maggi, in that order.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Glass Shut [real consequence] {"position":"800,1500"}
+{<div class="scene img-glass hush"></div>
+(set: $trust to it - 1)(set: $share to it + 6)(set: $dshare to 6)(set: $f2 to "shut")
+<div class="stamp">FEBRUARY 2016 &middot; AN EMPTY GLASS BOX, PUNE</div>
+(display: "Share")
+<div class="desk">
+<p>The kitchens close on a Tuesday. The machines go into storage in Manesar.</p>
+<p>On Wednesday someone posts a photo of the empty glass box with one line: "So it was an ad." It gets two lakh likes.</p>
+<p>Sales pick up. The engaged couple post that they feel "a bit used." They are still engaged.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Flash [real consequence] {"position":"1000,1300"}
+{<div class="scene img-title z2"></div>
+(set: $share to it + 14)(set: $dshare to 14)(set: $c2 to "flash")
+<div class="stamp">NOVEMBER 2015 &middot; ONLINE &middot; 12:00 NOON</div>
+(display: "Share")
+<div class="desk">
+<p>The comeback goes live as an online flash sale. Welcome-back kits sell out in minutes.</p>
+<p>By evening, single kits are listed for resale at ten times the price. A wedding in Jaipur hands out Maggi as the return gift. The guests are thrilled. The bride's grandmother is not.</p>
+<p>During all the excitement, nobody asked whether it was safe now. It was. You just never said so out loud.</p>
+<p>Marketing wants a second drop. A food blogger with two million followers wants the lab reports.</p>
+</div>
+<div class="prompt">TWO EMAILS, BOTH MARKED URGENT</div>
+<div class="cards two">
+<div class="card">[[SECOND DROP->Flash Drop]]<small>Gold limited-edition packets. Midnight sale.</small></div>
+<div class="card">[[SEND THE BLOGGER THE REPORTS->Flash Reports]]<small>Every lab result, unedited. Let her read them on air.</small></div>
+</div>}
+
+
+:: Flash Drop [real consequence] {"position":"900,1500"}
+{<div class="scene img-title warm"></div>
+(set: $trust to it - 1)(set: $share to it + 8)(set: $dshare to 8)(set: $f2 to "drop")
+<div class="stamp">NOVEMBER 2015 &middot; 12:00 MIDNIGHT</div>
+(display: "Share")
+<div class="desk">
+<p>The midnight drop sells out in ninety seconds. Someone lists an empty gold packet on OLX for ₹1,800 and gets four offers.</p>
+<p>The blogger posts anyway: "Asked Maggi for their lab reports. Got a discount code." That post gets more shares than the sale had buyers.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Flash Reports [real consequence] {"position":"1100,1500"}
+{<div class="scene img-office zl"></div>
+(set: $trust to it + 2)(set: $share to it - 3)(set: $dshare to -3)(set: $f2 to "reports")
+<div class="stamp">NOVEMBER 2015 &middot; A LIVESTREAM, FOUR HOURS LONG</div>
+(display: "Share")
+<div class="desk">
+<p>The blogger gets 212 pages and reads them live. Her followers are waiting for a takedown.</p>
+<p>Around hour three she says, "Okay, this is boring, which means it's fine." That clip gets more views than the sale.</p>
+<p>Marketing is furious about losing the second drop. They calm down when the blogger asks for a factory visit.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Lab Test [real consequence] {"position":"1300,1300"}
+{<div class="scene img-lab z2"></div>
+(set: $trust to it + 3)(set: $share to it + 2)(set: $dshare to 2)(set: $c2 to "lab")
+<div class="stamp">NOVEMBER 2015 &middot; THE SAME LAB, UTTAR PRADESH</div>
+(display: "Share")
+<div class="desk">
+<p>You send the first comeback batch to the lab that started all of this, and ask them to test it on camera.</p>
+<p>Mr Verma takes his time. Forty samples, one shiny machine, six news crews, one very long afternoon. He reads the numbers aloud himself.</p>
+<p>They are within limits. He says so in Hindi, then in English, then in Hindi again for the people at the back.</p>
+<p>The lab that found lead has now cleared your comeback, and every channel says so. The headlines are boring, which is what you wanted.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+:: Committee 2 [real consequence timeout] {"position":"1500,1300"}
+{<div class="scene img-committee"></div>
+(set: $trust to it - 1)(set: $share to it - 6)(set: $dshare to -6)(set: $c2 to "committee")
+<div class="stamp timeout-stamp"><span class="av av-committee"></span>TIME'S UP &middot; THE COMMITTEE DECIDED</div>
+(display: "Share")
+<div class="desk">
+<p>The committee chooses a "phased, geography-led soft relaunch."</p>
+<p>In practice, Maggi returns to one district a week, in alphabetical order. The first is in the Andaman and Nicobar Islands. The last is due in 2029.</p>
+<p>People in Zunheboto, Nagaland, start a petition to rename their district "Aaa-Zunheboto." It gets more signatures than the company's apology ever did.</p>
+</div>
+<div class="cards one"><div class="card">[[2030->Ten Years Later]]</div></div>}
+
+
+
+:: Ten Years Later [imagined interlude] {"position":"700,1700"}
+{<div class="scene img-2030"></div>
+<div class="glitch-title" data-text="2030">2030</div>
+<div class="desk">
+<p>Everything from here on has not happened yet.</p>
+<p>Fifteen years pass. You run the whole company now. Maggi comes in nineteen flavours, two of them "AI-recommended." Your mother has an opinion on all nineteen.</p>
+<p>(if: $f2 is "keep")[People still talk about the glass kitchens. The couple who got engaged in front of the testing machine have two children. One of them is called Masala, which is legal in India.](else-if: $f2 is "shut")[Someone made a documentary about the glass kitchens. It is called So It Was An Ad.](else-if: $f2 is "drop")[The 2015 flash sale is a business school case now. Students are graded on whether they notice the safety question was never answered.](else-if: $f2 is "reports")[The blogger runs India's biggest food channel now. "Boring means fine" is printed on her merch.](else-if: $f2 is "qr")[The retired chemist in Mysuru is still scanning. He is past 9,000 packets. His blog has 340 readers now.](else-if: $f2 is "sofa")[The sofa man opened a sofa museum. Most people have forgotten 2015. The internet has not.](else-if: $c2 is "lab")[Mr Verma retired last year. The shiny machine sits in a museum in Lucknow, with a small plaque.](else:)[Zunheboto finally got its Maggi in 2029. There was a parade.]</p>
+<p>(if: $tanvi is "ally")[Tanvi from Joka sent you a wedding card in 2022. You didn't go. You did send a packet, legally this time.](else-if: $tanvi is "smuggled")[Tanvi from Joka works in media now. You think about that brown envelope sometimes, and hope she doesn't.](else:)[You never did find out about Tanvi's exams.]</p>
+<p>(if: $mom >= 2)[Mom keeps a framed photo of you cooking Maggi in her kitchen. She shows it to guests whether or not they ask.](else-if: $m2 is "pdf")[Your father still quotes page 41 at family dinners.](else:)[Mom buys the other brand for herself and yours for the grandchildren. She has never explained the system.]</p>
+</div>
+<div class="cards one"><div class="card">[[NIGHT THREE->Night 3]]</div></div>}
+
+
+
+:: Night 3 [imagined] {"position":"700,1900"}
+{<div class="scene img-2030 z1"></div>
+(set: $timeout to "Committee 3")
+(if: $qr)[(set: $trust to it + 1)]
+<div class="ticker"><span>VIRAL: "PLASTIC NOODLES" VIDEO CROSSES 40 MILLION VIEWS IN TWO HOURS &middot; Doctor in video "does not appear to exist" &middot; Regulator "monitoring the situation" &middot; VIRAL: "PLASTIC NOODLES" VIDEO CROSSES 40 MILLION VIEWS &middot;</span></div>
+<div class="stamp">NIGHT THREE &middot; MARCH 2030 &middot; YOUR PHONE &middot; 1:04 AM</div>
+(display: "Share")
+(display: "Timer")
+<div class="desk">
+<p class="item"><span class="av av-doctor"></span><span><b>"DOCTOR"</b> An AI-made clip shows Maggi stretching like rubber bands while a calm "doctor" explains that it is plastic. The doctor blinks once every forty seconds.</span></p>
+<p class="item"><span class="av av-comms"></span><span><b>COMMS</b> "It's fake. We can prove it's fake. Proving it takes four days."</span></p>
+<p class="item"><span class="av av-feed"></span><span><b>FEED</b> (if: $f1 is "finish")[Someone has posted your 2015 bowl next to the fake. Side by side, the fake doctor looks more relaxed than you did.](else-if: $f1 is "admit")[A reply with 80,000 likes quotes you from 2015, "Until we know why, nobody should eat this. Including me." Then: "So. Do you know?"](else-if: $f1 is "film")[Someone reposts your 2015 furnace footage: "These people burned their own noodles on live TV. I'll wait for their answer."](else-if: $f1 is "quiet")[The 2015 "secretly sent to Nepal" forward is back, now with AI pictures of trucks in Kathmandu.](else-if: $f1 is "sorry")[Mr Verma, retired, posts for the first time in his life: "Send it to us. We will test. We have done this before."](else-if: $f1 is "sue")[The lab you sued posts: "Happy to test it. We have three very shiny machines. You paid for two."](else:)[The voice artist who read the 2015 committee statement is back, narrating the fake. Nobody can tell whose side he is on.]</span></p>
+(if: $qr)[<p class="item"><span class="av av-labtech"></span><span><b>MYSURU</b> The retired chemist posts his spreadsheet: 9,212 packets scanned since 2016, every one within limits. It is climbing the feed.</span></p>]
+<p class="item"><span class="av av-feed"></span><span><b>TANVI</b> (if: $tanvi is "ally")[A DM: "Saw it. I run verification at a news network now. Call me. My number's on the poha letter."](else-if: $tanvi is "smuggled")[She posts a photo of a plain brown envelope, postmarked August 2015, captioned "story time?" She hasn't told the story yet.](else:)[Her article is trending: "I wrote to Maggi in 2015. Nobody replied. Why would they answer now?"]</span></p>
+<p class="item"><span class="av av-mom"></span><span><b>MOM</b> 1:03 AM: "Plastic?? Answer in two minutes or I'm throwing everything out." |mom3>[<span class="reply">(link: "REPLY · costs 0:30")[(set: $left to it - 30)(replace: ?mom3)[<span class="reply">(link: "Video-call her from the factory floor")[(set: $m3 to "call")(set: $mom to it + 1)(replace: ?mom3)[<span class="sent">You show her the line at 1 AM. She asks why the workers aren't wearing sweaters. She throws nothing out.</span>]] (link: "“It’s fake, Ma. Trust me.”")[(set: $m3 to "trust")(replace: ?mom3)[<span class="sent">(if: $mom >= 2)[Sent. Mom: "Okay. Go and fix it. Then sleep."](else:)[Sent. Mom sends a photo of her dustbin. It is full of yellow packets.]</span>]]</span>]]</span>]</span></p>
+</div>
+(display: "Noodle")
+<div class="cards">
+<div class="card">[[LIVESTREAM THE FACTORY->Livestream]]<small>Open every camera in the plant. Let the country watch, unedited.</small></div>
+<div class="card">[[SAY NOTHING->Silence]]<small>Don't feed it. Fakes burn out on their own.</small></div>
+<div class="card">[[SUE THE CREATOR->Sue]]<small>Find whoever made it and take them to court by morning.</small></div>
+(if: $tanvi is "ally")[<div class="card unlocked">[[CALL TANVI->Tanvi]]<small>The student you once wrote back to now runs a fact-check desk.</small></div>](else:)[<div class="card locked"><span class="lock">LOCKED</span><small>Someone who once wrote to you might have taken your call, if you had answered.</small></div>]
+(if: $labfriend)[<div class="card unlocked">[[SEND IT TO THE UP LAB->Lab 2030]]<small>Mr Verma's old lab, live. They have done this before.</small></div>](else:)[<div class="card locked"><span class="lock">LOCKED</span><small>An old enemy could clear your name. You would need to have made them a friend.</small></div>]
+<div class="card walk">[[WALK AWAY->Walk Away]]<small>Put your badge on the desk. This is someone else's two minutes now.</small></div>
+</div>}
+
+
+:: Livestream [imagined consequence] {"position":"300,2100"}
+{<div class="scene img-furnace future"></div>
+(set: $trust to it + 2)(set: $share to it + 3)(set: $dshare to 3)(set: $c3 to "livestream")(if: $c2 is "glass" or $shown)[(set: $trust to it + 1)]
+<div class="stamp">MARCH 2030 &middot; 112 CAMERAS, ONE FACTORY</div>
+(display: "Share")
+<div class="desk">
+<p>You switch on every camera in the plant and leave them running. No edits, no voiceover.</p>
+<p>Eleven million people watch a noodle line for nine hours. It turns into a lo-fi channel: "noodles to study to." Someone proposes marriage in the live chat. Someone else says yes. It is a different person.</p>
+<p>(if: $c2 is "glass" or $shown)[Older viewers keep posting the same comment: "Just like 2015." People remember being shown things.](else:)[A few viewers ask why it took a fake video to switch the cameras on.]</p>
+<p>At 4:12 AM, camera 61 catches a worker on line 3 without a hairnet. The chat notices in eight seconds.</p>
+</div>
+<div class="prompt">CAMERA 61</div>
+<div class="cards two">
+<div class="card">[[LEAVE IT ON->Live Keep]]<small>Every camera means every camera.</small></div>
+<div class="card">[[CUT CAMERA 61->Live Cut]]<small>Fix it off-screen. It's one camera out of 112.</small></div>
+</div>}
+
+
+:: Live Keep [imagined consequence] {"position":"200,2300"}
+{<div class="scene img-furnace future z1"></div>
+(set: $trust to it + 1)(set: $share to it + 2)(set: $dshare to 2)(set: $f3 to "keep")
+<div class="stamp">MARCH 2030 &middot; CAMERA 61, 4:13 AM</div>
+(display: "Share")
+<div class="desk">
+<p>You leave camera 61 on. A supervisor walks into frame, hands the worker a hairnet, and they both look at the lens, embarrassed.</p>
+<p>The clip is called "hairnet guy." For a week it is the most trusted thing on the Indian internet. The top comment: "Okay. This one's real."</p>
+<p>The fake doctor's channel posts one last video, apologising. That one is also fake.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Live Cut [imagined consequence] {"position":"400,2300"}
+{<div class="scene img-furnace future hush"></div>
+(set: $trust to it - 2)(set: $share to it - 6)(set: $dshare to -6)(set: $f3 to "cut")
+<div class="stamp">MARCH 2030 &middot; CAMERA 61, OFFLINE</div>
+(display: "Share")
+<div class="desk">
+<p>Camera 61 goes black. Eleven million people type the same thing at once: "??"</p>
+<p>By morning, "WHAT IS ON CAMERA 61" is trending above the original fake. Three creators post theories. One of the theories is "plastic."</p>
+<p>You switch camera 61 back on at noon. It shows a man in a hairnet. Nobody believes it is the same man.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Silence [imagined consequence] {"position":"550,2100"}
+{<div class="scene img-2030 zl"></div>
+(set: $c3 to "silence")(set: _worked to $trust >= 3)
+(if: _worked)[(set: $share to it + 2)(set: $dshare to 2)](else:)[(set: $trust to it - 1)(set: $share to it - 10)(set: $dshare to -10)]
+<div class="stamp">MARCH 2030 &middot; THE INTERNET</div>
+(display: "Share")
+<div class="desk">
+<p>You say nothing. You wait for the fake to burn out.</p>
+<p>(if: _worked)[It does. Strangers argue for you. A retired schoolteacher in Kochi posts a forty-minute video in which she cooks Maggi and stretches it until it snaps like any noodle. She gets more views than the fake.(if: $qr)[ The Mysuru spreadsheet gets pinned under every post.]](else:)[It doesn't. Without an answer, people make their own. Three cooking channels "confirm" the noodles are plastic by microwaving them for too long. A supermarket in Bhopal puts up a sign: WE DO NOT SELL PLASTIC. It keeps selling your noodles, under a different shelf label.]</p>
+<p>(if: _worked)[Silence worked because, years earlier, you gave people reasons to speak for you.](else:)[Silence only works when other people are willing to talk for you. Tonight, nobody is.]</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Sue [imagined consequence] {"position":"800,2100"}
+{<div class="scene img-press future"></div>
+(set: $trust to it - 2)(set: $share to it - 4)(set: $dshare to -4)(set: $c3 to "sue")
+<div class="stamp">MARCH 2030 &middot; A COURTROOM, MUMBAI</div>
+(display: "Share")
+<div class="desk">
+<p>Your lawyers find the creator by breakfast. He is nineteen, lives with his parents in Nagpur, and made the video "to test a new AI tool."</p>
+<p>Before the first hearing, he releases a song about being sued by a noodle company. It goes to number one. In the music video you are a cartoon villain holding a giant fork.(if: $f1 is "sue")[ It is the second time a cartoonist has drawn you as a fork. Your children have noticed.]</p>
+<p>Your lawyers say the case is easy. Your daughter says the song is good.</p>
+</div>
+<div class="prompt">THE BOY FROM NAGPUR</div>
+<div class="cards two">
+<div class="card">[[WIN THE CASE->Sue Win]]<small>It's an easy case. Take it.</small></div>
+<div class="card">[[DROP IT AND HIRE HIM->Sue Hire]]<small>He fooled forty million people in two hours. You could use that.</small></div>
+</div>}
+
+
+:: Sue Win [imagined consequence] {"position":"700,2300"}
+{<div class="scene img-press future hush"></div>
+(set: $trust to it - 1)(set: $share to it - 2)(set: $dshare to -2)(set: $f3 to "win")
+<div class="stamp">FEBRUARY 2031 &middot; THE VERDICT</div>
+(display: "Share")
+<div class="desk">
+<p>You win. It takes eleven months. Nobody notices the verdict. The song is still played at weddings.</p>
+<p>At one of those weddings, the DJ dedicates it to you by name. You are not there. Your cousin is, and sends you the video.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Sue Hire [imagined consequence] {"position":"900,2300"}
+{<div class="scene img-2030 zr"></div>
+(set: $trust to it + 2)(set: $share to it + 2)(set: $dshare to 2)(set: $f3 to "hire")
+<div class="stamp">APRIL 2030 &middot; YOUR NEW HEAD OF DEEPFAKE DETECTION</div>
+(display: "Share")
+<div class="desk">
+<p>You drop the case and offer him a job running deepfake detection. His parents make him take it.</p>
+<p>His first project is a tool that flags fake food videos. His second is an apology video, a real one, filmed in one take with bad lighting, in which he shows exactly how he made the fake.</p>
+<p>It gets more views than the fake did. People like watching someone explain a trick.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Tanvi [imagined consequence] {"position":"1050,2100"}
+{<div class="scene img-2030 zr"></div>
+(set: $trust to it + 2)(set: $share to it + 4)(set: $dshare to 4)(set: $c3 to "tanvi")
+<div class="stamp">MARCH 2030 &middot; A NEWSROOM, KOLKATA &middot; 1:20 AM</div>
+(display: "Share")
+<div class="desk">
+<p>Tanvi picks up on the second ring. "I wondered if you'd call."</p>
+<p>Her desk takes the fake apart in forty minutes: the blink rate, a steel pot that warps when the camera moves, a "doctor" registered nowhere. By 3 AM it is on every channel with her name on it, and her name is why people believe it.</p>
+<p>Before she hangs up she asks one more question, on the record: "In 2015 the labs disagreed. Do you know why yet?"</p>
+</div>
+<div class="prompt">ON THE RECORD</div>
+<div class="cards two">
+<div class="card">[[TELL HER WHAT YOU KNOW->Tanvi Truth]]<small>Including the parts you never found out.</small></div>
+<div class="card">[[GIVE HER THE PRESS LINE->Tanvi Line]]<small>"Our products have always been safe."</small></div>
+</div>}
+
+
+:: Tanvi Truth [imagined consequence] {"position":"1000,2300"}
+{<div class="scene img-2030 z2"></div>
+(set: $trust to it + 1)(set: $f3 to "truth")
+<div class="stamp">MARCH 2030 &middot; 2:05 AM</div>
+(display: "Share")
+<div class="desk">
+<p>You tell her what was found, by which labs, and that some of it was never fully explained. It takes twenty minutes. She doesn't interrupt.</p>
+<p>She runs it as one paragraph under the debunk. That paragraph is the part people quote: "A company saying what it doesn't know. In 2030. Imagine."</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Tanvi Line [imagined consequence] {"position":"1150,2300"}
+{<div class="scene img-2030 hush"></div>
+(set: $trust to it - 1)(set: $f3 to "line")
+<div class="stamp">MARCH 2030 &middot; 2:05 AM</div>
+(display: "Share")
+<div class="desk">
+<p>You give her the line. The pause is long enough to hear her newsroom.</p>
+<p>"Okay," she says. She runs the debunk, which helps. She also runs your line, word for word, at the bottom. That is where the comments go.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Lab 2030 [imagined consequence] {"position":"1300,2100"}
+{<div class="scene img-lab future"></div>
+(set: $trust to it + 3)(set: $share to it + 3)(set: $dshare to 3)(set: $c3 to "lab")
+<div class="stamp">MARCH 2030 &middot; THE SAME LAB, UTTAR PRADESH</div>
+(display: "Share")
+<div class="desk">
+<p>Mr Verma is retired, but he comes in anyway, in a cardigan. His former junior runs the lab now. She lets him read the numbers.</p>
+<p>The stream runs six hours. Forty samples from forty cities, flown in overnight. All forty are within limits. He says so in Hindi, then in English, then in Hindi again for the people at the back, the same way he did in 2015. People notice that too.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+:: Committee 3 [imagined consequence timeout] {"position":"1500,2100"}
+{<div class="scene img-committee future"></div>
+(set: $trust to it - 1)(set: $share to it - 8)(set: $dshare to -8)(set: $c3 to "committee")
+<div class="stamp timeout-stamp"><span class="av av-committee"></span>TIME'S UP &middot; THE COMMITTEE DECIDED</div>
+(display: "Share")
+<div class="desk">
+<p>In 2030 the committee is an AI. It was installed to make decisions faster. It is very fast.</p>
+<p>Within ninety seconds it releases an apology video read by a realistic digital copy of you.</p>
+<p>The video is flagged as a deepfake within minutes. Technically, it is one. You now have two fake videos to deny, and one of them is of you.</p>
+</div>
+<div class="cards one"><div class="card">[[THE RECKONING->Reckoning]]</div></div>}
+
+
+
+:: Walk Away [router] {"position":"1700,2100"}
+(set: $c3 to "walk")(if: $mom >= 2)[(go-to: "Home By Two")](else:)[(go-to: "Someone Else's Two Minutes")]
+
+
+:: Reckoning [router] {"position":"700,2500"}
+(if: $tanvi is "smuggled")[(if: $trust >= 3)[(set: $trust to it + 1)(set: $envelope to "kind")](else:)[(set: $trust to it - 1)(set: $envelope to "harsh")]](if: $timeouts >= 2)[(go-to: "Two Minutes Forever")](else-if: $labfriend and $c2 is "lab" and $c3 is "lab")[(go-to: "The Lab That Found Lead")](else-if: $trust >= 5)[(go-to: "Comfort Food Again")](else-if: $trust >= 1)[(go-to: "Nostalgia Without Faith")](else-if: $share >= 60)[(go-to: "The Number Went Up")](else:)[(go-to: "The Brand Nobody Defends")]
+
+
+
+:: Comfort Food Again [ending] {"position":"200,2700"}
+{<div class="scene img-hostel"></div>
+<div class="ending-card" data-ending="comfort">
+<div class="kicker">ENDING 1 OF 8</div>
+<div class="ending-title">COMFORT FOOD AGAIN</div>
+<p>At 2 AM, a student in a hostel in Joka makes Maggi in an electric kettle, which is against hostel rules. She doesn't check the news first. She doesn't need to.</p>
+<p>The brand is trusted again. It failed more than once, and each time it let people watch. People kept count.</p>
+<p>It cost you: market share ended at $share%, two board meetings ran past midnight, and the CFO has aged visibly.</p>
+<p class="moral">Trust comes back slowly, and mostly to the brands that showed people what they would rather have hidden.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: Nostalgia Without Faith [ending] {"position":"350,2700"}
+{<div class="scene img-kirana z1"></div>
+<div class="ending-card" data-ending="nostalgia">
+<div class="kicker">ENDING 2 OF 8</div>
+<div class="ending-title">NOSTALGIA WITHOUT FAITH</div>
+<p>People still buy it, the way they still go to school reunions: more out of memory than belief.</p>
+<p>Every new rumour costs you a little more, and every comeback is a little smaller. Sales are fine. "Fine" becomes the most frightening word in the building.</p>
+<p>You did some right things. You also left some questions open, and people remember which ones.</p>
+<p class="moral">Nostalgia can sell a packet. It can't answer a question.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: The Brand Nobody Defends [ending] {"position":"500,2700"}
+{<div class="scene img-kirana hush"></div>
+<div class="ending-card" data-ending="nobody">
+<div class="kicker">ENDING 3 OF 8</div>
+<div class="ending-title">THE BRAND NOBODY DEFENDS</div>
+<p>When the next rumour arrives, nobody argues for you. Not the shops, not the hostels, not the schoolteacher in Kochi.</p>
+<p>The noodles were safe every single time. That turned out not to matter much. People judge a brand on whether they want to believe it, and they had stopped wanting to.</p>
+<p>A museum in Bengaluru opens an exhibit called "Snacks We Used To Trust." You are in it, between a cola and a cough syrup. Market share: $share%.</p>
+<p class="moral">You were right three times. By the third, nobody was listening.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: The Number Went Up [ending] {"position":"650,2700"}
+{<div class="scene img-office z2"></div>
+<div class="ending-card" data-ending="number">
+<div class="kicker">ENDING 4 OF 8</div>
+<div class="ending-title">THE NUMBER WENT UP</div>
+<p>Market share: $share%. The board gives you a standing ovation and a bonus with a comma in an unusual place.</p>
+<p>Then the annual trust survey arrives. Nobody ever reads it. This year someone does. Asked which food brand they would believe during a crisis, 3% of respondents pick yours. 4% pick "a WhatsApp forward."</p>
+<p>People buy it because it's there and it's fast. They would drop it in an afternoon, and you both know it.</p>
+<p class="moral">You won every quarter. The one number you never moved was the one you couldn't see.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: Two Minutes Forever [ending secret] {"position":"800,2700"}
+{<div class="scene img-committee z1"></div>
+<div class="ending-card strange" data-ending="forever">
+<div class="kicker">ENDING 5 OF 8 &middot; SECRET</div>
+<div class="ending-title">TWO MINUTES FOREVER</div>
+<p>You let the clock decide more than once. The company noticed. It promoted the clock.</p>
+<p>The timer now chairs the board. It has no opinions, only deadlines. Every decision in the company, from recalls to the colour of the office chairs, is made by whoever is still talking when it runs out.</p>
+<p>You are kept on as a consultant. Your job is to be the person who is late. You are very good at it.</p>
+<p class="moral">Not deciding is also a decision. Somebody else just makes it for you.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: Someone Else's Two Minutes [ending imagined] {"position":"950,2700"}
+{<div class="scene img-kirana zl warm"></div>
+<div class="ending-card" data-ending="walk">
+<div class="kicker">ENDING 6 OF 8</div>
+<div class="ending-title">SOMEONE ELSE'S TWO MINUTES</div>
+<p>You put your badge on the desk and leave the phone face down. It keeps buzzing for a while, then stops.</p>
+<p>The company survives without you, which is the strangest part. By morning someone younger is in your chair, with your two minutes and your mother's phone number.</p>
+<p>You open a small tea stall in Shillong. You don't sell noodles. Customers sometimes ask why. You tell them it's a long story, and it takes about two minutes.</p>
+<p class="moral">Walking away is allowed. The crisis doesn't notice. It finds the next person.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: Home By Two [ending imagined secret] {"position":"1100,2700"}
+{<div class="scene img-hostel warm z1"></div>
+<div class="ending-card" data-ending="home">
+<div class="kicker">ENDING 7 OF 8 &middot; SECRET</div>
+<div class="ending-title">HOME BY TWO</div>
+<p>You put your badge on the desk, leave the phone face down, and take the 6 AM flight home.</p>
+<p>Your mother opens the door before you knock. There is a pot on the stove. It's Maggi.(if: $m2 is "visit")[ In 2015 you cooked it for her on a Sunday. She has waited fifteen years to return it.]</p>
+<p>"Two minutes," she says, and takes eleven, because she adds peas, which you have told her for thirty years is wrong.</p>
+<p>The company has a new CEO by Friday. The fake burns out by Sunday. You stay until Tuesday.</p>
+<p class="moral">Of everyone keeping score, she was the only one you could call back.</p>
+</div>
+(display: "Ending Footer")}
+
+
+:: The Lab That Found Lead [ending secret] {"position":"1250,2700"}
+{<div class="scene img-lab warm"></div>
+<div class="ending-card" data-ending="lab">
+<div class="kicker">ENDING 8 OF 8 &middot; SECRET</div>
+<div class="ending-title">THE LAB THAT FOUND LEAD</div>
+<p>The plaque on the old shiny machine gets two new lines. It now reads: FOUND LEAD, 2015. CLEARED THE COMEBACK, 2015. CLEARED THE FAKE, 2030.</p>
+<p>Marketing wants Mr Verma in an ad. He refuses. That gets reported too, and it does more for you than an ad would have.</p>
+<p>People believe the brand because the people who caught it once kept checking and said what they found, in public, every time.</p>
+<p class="moral">The witness who once testified against you is the one people believe when he speaks for you.</p>
+</div>
+(display: "Ending Footer")}
+
+
+
+:: Ending Footer [system] {"position":"100,1150"}
+{<div class="recap">
+<div class="recap-title">YOUR FIFTEEN YEARS</div>
+<p><b>2015, NIGHT ONE.</b> (if: $f1 is "finish")[You defended it on TV and finished the bowl.](else-if: $f1 is "admit")[You defended it, then admitted you didn't know.](else-if: $f1 is "film")[You pulled every packet and let the cameras watch them burn.](else-if: $f1 is "quiet")[You pulled every packet and burned them quietly.](else-if: $f1 is "sorry")[You blamed the lab, then went and apologised.](else-if: $f1 is "sue")[You blamed the lab, then sued it.](else:)[The committee decided.]</p>
+<p><b>THE LETTER.</b> (if: $tanvi is "ally")[You wrote back to Tanvi.](else-if: $tanvi is "smuggled")[You posted Tanvi a banned packet.](else:)[You didn't reply to Tanvi.]</p>
+<p><b>2015, NIGHT TWO.</b> (if: $f2 is "sofa")[You brought it back quietly and sponsored a sofa.](else-if: $f2 is "qr")[You brought it back quietly, with a lab result on every packet.](else-if: $f2 is "keep")[You built glass kitchens and kept them open.](else-if: $f2 is "shut")[You built glass kitchens, then shut them.](else-if: $f2 is "drop")[You ran a flash sale, then a second one.](else-if: $f2 is "reports")[You ran a flash sale and handed a blogger the lab reports.](else-if: $c2 is "lab")[The lab that found lead tested your comeback.](else:)[The committee brought it back, alphabetically.]</p>
+<p><b>2030, NIGHT THREE.</b> (if: $f3 is "keep")[You livestreamed the factory and left camera 61 on.](else-if: $f3 is "cut")[You livestreamed the factory and cut camera 61.](else-if: $c3 is "silence")[You said nothing.](else-if: $f3 is "win")[You sued the creator and won.](else-if: $f3 is "hire")[You sued the creator, then hired him.](else-if: $f3 is "truth")[You called Tanvi and told her what you knew.](else-if: $f3 is "line")[You called Tanvi and gave her the press line.](else-if: $c3 is "lab")[You sent it to the UP lab again.](else-if: $c3 is "walk")[You walked away.](else:)[An AI apologised as you.]</p>
+<p><b>MOM.</b> (if: $mom >= 3)[You answered her every night. She switched back first and told the whole building.](else-if: $mom >= 1)[She switched back eventually. She never told you. You found out from the grocery bill.](else-if: $mom is 0)[She buys the other brand for herself and yours for the grandchildren.](else:)[She still has the 64-page PDF. Your father has annotated it.]</p>
+(if: $envelope is "kind")[<p><b>THE ENVELOPE.</b> Tanvi told the story in April. Headline: THE CEO WHO BROKE ONE RULE FOR MY EXAMS. People loved it.</p>](else-if: $envelope is "harsh")[<p><b>THE ENVELOPE.</b> Tanvi told the story in April. Headline: DURING THE BAN, THEY SENT ME A PACKET. People did not love it.</p>](else-if: $tanvi is "stranger")[<p><b>TANVI.</b> Her article, "Nobody Replied," became a book. You are in chapter one.</p>]
+<p class="stats">Final market share <b>$share%</b> &middot; Real Maggi after the crisis: about 50% &middot; Times the clock decided for you: <b>$timeouts</b></p>
+</div>
+<div class="endings-tracker"></div>
+<div class="cards two">
+<div class="card">[[WHAT WAS REAL?->Real or Imagined]]</div>
+<div class="card">(link: "PLAY AGAIN")[(restart:)]</div>
+</div>}
+
+
+
+:: Real or Imagined [credits] {"position":"700,2900"}
+{<div class="ending-card">
+<div class="kicker">WHAT WAS REAL</div>
+<p><b>Real, 2015.</b> In May 2015 a food safety lab in Uttar Pradesh reported lead at 17.2 ppm in Maggi samples, against a permitted 2.5 ppm, and questioned the "No Added MSG" label. Delhi's tests in early June found it unsafe and several states banned it. On 5 June the FSSAI ordered a recall and ban on all nine variants, and Nestlé India withdrew Maggi from shelves while saying it was safe. About 38,000 tonnes, roughly 54 crore packets, were destroyed in cement kilns. Nestlé challenged the ban and ran the #WeMissYouToo campaign. On 13 August 2015 the Bombay High Court set the ban aside and ordered fresh tests at three accredited labs, which cleared the noodles. Maggi returned on 9 November 2015, partly through an online flash sale. Its share of the instant noodle market fell from about 70% before the crisis to about 50% after it.</p>
+<p><b>Imagined.</b> Every phone message, the press conference, the bowl, the masala fog, Mr Verma and his shiny machine, Tanvi and her letter, the sofa, the glass kitchens, the QR codes, the blogger, the alphabetical relaunch, everything in 2030, and your mother.</p>
+<p><b>Why this game exists.</b> Maggi's promise is speed. This game asks when speed helps a brand and when it hurts one, and puts the player on the clock to feel it. Market share is shown because companies watch it. Trust is hidden because companies can't see it either, until a night like Night Three.</p>
+<p class="source">Sources: Persistent consumer response to a nationwide food safety recall in urban India, Q Open (2022), pmc.ncbi.nlm.nih.gov/articles/PMC9537021 &middot; Al Jazeera, "India court lifts government ban on Maggi noodles," 13 Aug 2015 &middot; Business Today, 23 Sep 2016, on the 38,550 tonnes recalled &middot; thinkinsights.net, "How Maggi Reclaimed India."</p>
+<p class="source">Made by Ishu Chaudhary (MBA 2027, IIM Calcutta) for BC-222 Inside Storytelling. Built in Twine (Harlowe 3.3.9). Scene art generated with Gemini.</p>
+</div>
+<div class="endings-tracker"></div>
+<div class="cards one"><div class="card">(link: "PLAY AGAIN")[(restart:)]</div></div>}

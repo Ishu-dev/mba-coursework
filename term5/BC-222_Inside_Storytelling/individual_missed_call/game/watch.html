@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Did Maa Call</title>
+<style>
+  :root { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; height: 100%; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  #f { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #08090e; transform-origin: center; font-family: var(--sans); }
+  .abs { position: absolute; inset: 0; }
+  #win { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(#0d1430, #241a35); overflow: hidden; }
+  #lights { position: absolute; top: 0; left: 0; height: 100%; width: 4000px; }
+  .lamp { position: absolute; top: 330px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,140,0.9) 0 10%, rgba(255,190,110,0.25) 30%, transparent 70%); }
+  .bldg { position: absolute; bottom: 0; background: #0a0c18; }
+  #seat { position: absolute; left: 0; right: 0; top: 700px; bottom: 0; background: radial-gradient(ellipse at 50% 20%, #23262f, #0b0c11 70%); }
+  #seat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 70px; background: #15171f; box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
+  #photo { position: absolute; inset: 0; background-size: cover; background-position: center; display: none; }
+  #flood { mix-blend-mode: normal; opacity: 0; }
+  #glow { position: absolute; left: 140px; top: 690px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(190,210,255,0.35), transparent 65%); }
+  #phone { position: absolute; left: 290px; top: 760px; width: 500px; height: 860px; border-radius: 70px; background: #0d0d10; box-shadow: 0 40px 90px rgba(0,0,0,0.75), inset 0 0 0 3px #2a2b33; }
+  #screen { position: absolute; inset: 22px; border-radius: 52px; background: linear-gradient(#1b2336, #11151f); display: flex; flex-direction: column; align-items: center; padding-top: 170px; }
+  #avatar { width: 170px; height: 170px; border-radius: 50%; background: #3b4766; color: #e8ecf7; font: 600 84px var(--sans); display: grid; place-items: center; }
+  #who { color: #f3f5fb; font: 600 92px var(--sans); margin-top: 40px; }
+  #missed { color: #ff6b6b; font: 500 44px var(--sans); margin-top: 14px; }
+  #btns { position: absolute; bottom: 110px; left: 0; right: 0; display: flex; justify-content: space-around; }
+  #btns i { width: 130px; height: 130px; border-radius: 50%; display: block; }
+  #btns i:first-child { background: #e5484d; } #btns i:last-child { background: #30a46c; }
+  #tag { position: absolute; top: 96px; left: 80px; font: 600 42px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; }
+  #line { position: absolute; left: 80px; right: 80px; top: 1640px; font: 400 92px/1.05 var(--serif); letter-spacing: -0.01em; opacity: 0; }
+  #title { position: absolute; left: 80px; right: 80px; top: 180px; color: #fff; font: 400 140px/0.98 var(--serif); letter-spacing: -0.03em; opacity: 0; text-shadow: 0 6px 40px rgba(0,0,0,0.6); }
+  #end { display: flex; flex-direction: column; justify-content: center; padding: 0 90px; opacity: 0; background: #08090e; }
+  #end h2 { color: #f3efe6; font: 400 120px/1 var(--serif); letter-spacing: -0.03em; }
+  #end p { color: #a9a6b8; font: 500 44px var(--sans); margin-top: 50px; }
+  #swatches { display: flex; gap: 18px; margin-top: 70px; }
+  #swatches b { width: 84px; height: 84px; border-radius: 50%; display: block; }
+</style>
+</head>
+<body>
+<div id="f">
+  <div id="win"><div id="lights"></div></div>
+  <div id="seat"></div>
+  <div id="photo"></div>
+  <div id="flood" class="abs"></div>
+  <div id="glow"></div>
+  <div id="phone"><div id="screen"><div id="avatar">M</div><div id="who">Maa</div><div id="missed">3 missed calls</div><div id="btns"><i></i><i></i></div></div></div>
+  <div id="title">Why did<br>Maa call?</div>
+  <div id="tag"></div>
+  <div id="line"></div>
+  <div id="end" class="abs">
+    <h2>Same call.<br>Which one<br>did you hear?</h2>
+    <p>Comment a colour.</p>
+    <div id="swatches"></div>
+  </div>
+</div>
+<script>
+// Timeline. Same phone every cut; only the colour and one line change.
+// Edit CUTS to change order or copy. photo: optional image path per cut.
+const CUTS = [
+  { rasa: "hasya",     colour: "#f4f1ea", ink: "#111",    line: "Your post went viral in the family group." },
+  { rasa: "bhayanaka", colour: "#000000", ink: "#f3efe6", line: "Maa never calls twice." },
+  { rasa: "raudra",    colour: "#c3161c", ink: "#fff",    line: "Sharma uncle told the whole colony." },
+  { rasa: "adbhuta",   colour: "#f2d01c", ink: "#111",    line: "She’s at the airport. Gate 14." },
+  { rasa: "bibhatsa",  colour: "#2152c4", ink: "#fff",    line: "She forwarded your biodata. Again." },
+  { rasa: "vira",      colour: "#d99a22", ink: "#111",    line: "First salary goes to the EMI." },
+  { rasa: "shringara", colour: "#1f2b66", ink: "#f3efe6", line: "Saved as “Maa”. It’s Ananya." },
+  { rasa: "karuna",    colour: "#8e9096", ink: "#111",    line: "Papa shut the shop today." },
+  { rasa: "shanta",    colour: "#e6e1d3", ink: "#333",    line: "You let it ring." }
+];
+const INTRO = 1.6, CUT = 3.0, RESET = 0.35, ENDLEN = 3.6;
+const TOTAL = INTRO + CUTS.length * CUT + ENDLEN;
+window.REEL = { CUTS, INTRO, CUT, RESET, ENDLEN, TOTAL, FPS: 30 };
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+// build window lights
+(function () {
+  const L = $("lights"); let s = 5; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let x = 0; x < 4000; x += 70 + r() * 120) { const b = document.createElement("div"); b.className = "bldg"; b.style.left = x + "px"; b.style.width = 60 + r() * 100 + "px"; b.style.height = 180 + r() * 300 + "px"; L.appendChild(b); }
+  for (let x = 0; x < 4000; x += 380) { const l = document.createElement("div"); l.className = "lamp"; l.style.left = x + "px"; L.appendChild(l); }
+  CUTS.forEach((c) => { const b = document.createElement("b"); b.style.background = c.colour; if (c.rasa === "bhayanaka") b.style.boxShadow = "inset 0 0 0 3px #555"; $("swatches").appendChild(b); });
+})();
+
+function render(t) {
+  const still = t >= INTRO + (CUTS.length - 1) * CUT && t < INTRO + CUTS.length * CUT; // shanta
+  // city keeps moving except in shanta
+  const mt = still ? INTRO + (CUTS.length - 1) * CUT : t;
+  $("lights").style.transform = `translateX(${-(mt * 520) % 2000}px)`;
+
+  // title
+  $("title").style.opacity = t < INTRO ? ease(t / 0.3) * (1 - clamp((t - INTRO + 0.25) / 0.25)) : 0;
+
+  // which cut
+  const k = Math.floor((t - INTRO) / CUT), lt = (t - INTRO) - k * CUT;
+  const inCut = t >= INTRO && k >= 0 && k < CUTS.length;
+  const c = inCut ? CUTS[k] : null;
+
+  // phone buzz: during intro and the reset beat of each cut, never in shanta
+  const buzzing = !still && (t < INTRO || (inCut && lt < RESET + 0.15));
+  const bx = buzzing ? Math.sin(t * 120) * 7 : 0;
+  const pulse = 1 + (buzzing ? 0.012 * Math.sin(t * 40) : 0);
+  $("phone").style.transform = `translateX(${bx}px) rotate(${bx * 0.08}deg) scale(${pulse})`;
+
+  // flood: snaps in after the reset beat (the beat drop)
+  let fo = 0;
+  if (inCut && lt >= RESET) fo = 0.9 * ease((lt - RESET) / 0.12);
+  if (inCut && c.rasa === "shanta") fo = 0.85 * ease((lt - RESET) / 0.9);
+  $("flood").style.background = c ? c.colour : "#000";
+  $("flood").style.opacity = fo;
+
+  // optional photo per cut
+  const ph = $("photo");
+  if (c && c.photo && lt >= RESET) { ph.style.display = "block"; ph.style.backgroundImage = `url(${c.photo})`; } else ph.style.display = "none";
+
+  // tag + line
+  const lo = inCut ? ease((lt - RESET - 0.08) / 0.25) * (1 - clamp((lt - CUT + 0.12) / 0.12)) : 0;
+  $("line").style.opacity = lo; $("tag").style.opacity = lo * 0.75;
+  $("line").style.transform = `translateY(${(1 - ease((lt - RESET) / 0.3)) * 30}px)`;
+  if (c) { $("line").textContent = c.line; $("line").style.color = c.ink; $("tag").textContent = c.rasa; $("tag").style.color = c.ink; }
+  $("glow").style.opacity = still ? 0.2 : 1;
+
+  // end card
+  const et = t - (INTRO + CUTS.length * CUT);
+  $("end").style.opacity = et >= 0 ? ease(et / 0.4) : 0;
+}
+window.render = render;
+
+// live playback when opened normally
+if (!new URLSearchParams(location.search).has("render")) {
+  const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / 1920); $("f").style.transform = `scale(${s})`; };
+  addEventListener("resize", fit); fit();
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>

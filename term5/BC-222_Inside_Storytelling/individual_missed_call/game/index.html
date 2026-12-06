@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missed Call</title>
+<meta name="description" content="One missed call from Maa. Three taps decide what it means. A short game about rasa.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c1430"/><stop offset="1" stop-color="#2a1c3a"/>
+      </linearGradient>
+      <radialGradient id="phoneGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#bcd4ff" stop-opacity="0.55"/><stop offset="1" stop-color="#bcd4ff" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="win"><rect x="70" y="250" width="940" height="820" rx="70"/></clipPath>
+    </defs>
+    <rect width="1080" height="1920" fill="#07080d"/>
+    <g clip-path="url(#win)">
+      <rect x="70" y="250" width="940" height="820" fill="url(#sky)"/>
+      <g class="scroll slow"><g id="skyline"></g></g>
+      <g class="scroll fast"><g id="lamps"></g></g>
+      <g id="diwali" class="layer off"></g>
+      <g id="rain" class="layer off"></g>
+      <rect x="70" y="250" width="940" height="820" fill="#000" opacity="0.18"/>
+    </g>
+    <rect x="70" y="250" width="940" height="820" rx="70" fill="none" stroke="#14161f" stroke-width="34"/>
+    <!-- door panel and seat -->
+    <path d="M0 1090 H1080 V1920 H0 Z" fill="#101219"/>
+    <path d="M0 1120 Q540 1080 1080 1120 V1180 Q540 1140 0 1180 Z" fill="#171a24"/>
+    <path d="M120 1920 V1330 Q140 1230 260 1220 H900 Q1000 1230 1010 1330 V1920 Z" fill="#0c0d13"/>
+    <!-- passenger, backlit by the window -->
+    <g id="passenger">
+      <path id="body" d="M300 1500 Q330 1210 470 1170 L520 1150 H640 L690 1170 Q830 1210 860 1500 V1920 H300 Z" fill="#05060a"/>
+      <g id="head">
+        <rect x="545" y="1060" width="70" height="110" fill="#05060a"/>
+        <ellipse cx="580" cy="960" rx="125" ry="150" fill="#05060a"/>
+        <path d="M455 930 Q470 800 590 800 Q700 805 712 930 Q690 860 590 858 Q500 860 455 930 Z" fill="#0a0b11"/>
+        <path id="rim" d="M700 900 Q720 980 690 1060" stroke="#7c8cc4" stroke-width="6" fill="none" opacity="0.6"/>
+        <ellipse id="tear" cx="645" cy="975" rx="7" ry="11" fill="#cfe0ff"/>
+      </g>
+      <g id="hands">
+        <path id="fistL" d="M380 1560 q40 -40 90 -10 q20 40 -10 70 q-50 20 -80 -60 Z" fill="#0a0b10"/>
+      </g>
+    </g>
+    <!-- phone in lap -->
+    <g id="phone" transform="translate(540 1600) rotate(-8)">
+      <ellipse cx="0" cy="0" rx="330" ry="230" fill="url(#phoneGlow)"/>
+      <rect x="-190" y="-120" width="380" height="240" rx="34" fill="#111"/>
+      <rect x="-174" y="-104" width="348" height="208" rx="24" fill="#1b2336"/>
+      <text x="0" y="-38" class="ph-name" text-anchor="middle">Maa</text>
+      <text x="0" y="8" class="ph-sub" text-anchor="middle">3 missed calls</text>
+      <g id="notif" opacity="0">
+        <rect x="-160" y="34" width="320" height="56" rx="14" fill="#e9eefb"/>
+        <text id="notifText" x="0" y="71" class="ph-notif" text-anchor="middle"></text>
+      </g>
+    </g>
+  </svg>
+
+  <div id="grade"></div>
+  <div id="wash"></div>
+  <div id="vignette"></div>
+
+  <div id="ui">
+    <button id="mute" class="icon" aria-label="Mute sound">sound on</button>
+
+    <section id="title" class="screen show">
+      <p class="kicker">Placement day &middot; cab to the airport &middot; 22:41</p>
+      <h1>Missed Call</h1>
+      <p class="lede">Maa called three times. The call won&rsquo;t change.<br>What it means is up to you.</p>
+      <button id="start" class="primary">Look at the phone</button>
+      <p class="small">Sound on. Three taps. Ten possible endings.</p>
+    </section>
+
+    <section id="step" class="screen">
+      <div class="steptop">
+        <p class="chip">Maa &middot; 3 missed calls</p>
+        <p class="stepno" id="stepNo"></p>
+        <h2 id="stepTitle"></h2>
+        <p class="stephint" id="stepHint"></p>
+      </div>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <section id="guess" class="screen">
+      <p class="formula" id="guessFormula"></p>
+      <p class="guess">guess the rasa&hellip;</p>
+    </section>
+
+    <section id="reveal" class="screen">
+      <div class="card">
+        <p class="formula" id="revFormula"></p>
+        <h2 class="rasa" id="revName"></h2>
+        <p class="gloss" id="revGloss"></p>
+        <p class="story" id="revStory"></p>
+        <p class="theory" id="revTheory"></p>
+        <div class="share">
+          <code id="revCode"></code>
+          <button id="copy" class="ghost">copy</button>
+        </div>
+        <div class="row">
+          <button id="again" class="primary">Take the call again</button>
+          <button id="toGrid" class="ghost">Rasa grid <span id="count"></span></button>
+        </div>
+        <p class="sign">The call didn&rsquo;t change. You did.</p>
+      </div>
+    </section>
+
+    <section id="grid" class="screen">
+      <div class="card">
+        <h2>Rasa grid</h2>
+        <p class="small" id="gridCount"></p>
+        <div class="cells" id="cells"></div>
+        <p class="quote">Rasa is not inside the character or the poet. It happens in the person watching.<br><span>after Bhatta Nayaka, as read by Pollock</span></p>
+        <div class="row">
+          <button id="gridBack" class="primary">Take the call again</button>
+          <button id="reset" class="ghost">reset</button>
+        </div>
+        <p class="sign">The call didn&rsquo;t change. You did.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="split" class="off"><i></i><i></i><i></i><i></i></div>
+  <div id="taps"></div>
+</div>
+<script src="rasa.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

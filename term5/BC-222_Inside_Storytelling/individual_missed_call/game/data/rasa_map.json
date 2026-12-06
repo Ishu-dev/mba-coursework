@@ -1,0 +1,357 @@
+{
+ "threshold": 4,
+ "min_lead": 1,
+ "vibhava": [
+  {
+   "id": "rain",
+   "label": "Rain on the window",
+   "line": "Rain smears the flyover lights.",
+   "w": {
+    "karuna": 2,
+    "bhayanaka": 2,
+    "shringara": 1
+   }
+  },
+  {
+   "id": "diwali",
+   "label": "Diwali lights outside",
+   "line": "Every balcony on the ring road is lit.",
+   "w": {
+    "shringara": 2,
+    "hasya": 1,
+    "adbhuta": 1,
+    "vira": 1
+   }
+  },
+  {
+   "id": "offer",
+   "label": "Offer-letter email",
+   "line": "The offer PDF is still open on the screen.",
+   "w": {
+    "vira": 2,
+    "bibhatsa": 1,
+    "karuna": 1
+   }
+  },
+  {
+   "id": "likes",
+   "label": "Ping: “312 likes”",
+   "line": "The phone keeps lighting up: 312 likes.",
+   "w": {
+    "hasya": 2,
+    "bibhatsa": 1,
+    "raudra": 1,
+    "adbhuta": 1
+   }
+  },
+  {
+   "id": "pass",
+   "label": "Boarding pass",
+   "line": "6E 2134, Gate 14, boarding 23:10.",
+   "w": {
+    "adbhuta": 2,
+    "bhayanaka": 1,
+    "vira": 1,
+    "karuna": 1
+   }
+  }
+ ],
+ "anubhava": [
+  {
+   "id": "tears",
+   "label": "Tears",
+   "w": {
+    "karuna": 3,
+    "shringara": 2,
+    "adbhuta": 1
+   }
+  },
+  {
+   "id": "laugh",
+   "label": "A laugh",
+   "w": {
+    "hasya": 3,
+    "shringara": 1,
+    "vira": 1
+   }
+  },
+  {
+   "id": "fist",
+   "label": "Clenched fist",
+   "w": {
+    "raudra": 3,
+    "vira": 3
+   }
+  },
+  {
+   "id": "freeze",
+   "label": "Freeze",
+   "w": {
+    "bhayanaka": 3,
+    "adbhuta": 3
+   }
+  },
+  {
+   "id": "away",
+   "label": "Look away",
+   "w": {
+    "bibhatsa": 3,
+    "shringara": 2,
+    "karuna": 1
+   }
+  }
+ ],
+ "vyabhichari": [
+  {
+   "id": "smriti",
+   "label": "Smriti · memory",
+   "w": {
+    "karuna": 2,
+    "shringara": 2
+   }
+  },
+  {
+   "id": "harsha",
+   "label": "Harsha · joy",
+   "w": {
+    "hasya": 2,
+    "adbhuta": 2,
+    "vira": 2
+   }
+  },
+  {
+   "id": "shanka",
+   "label": "Shanka · dread",
+   "w": {
+    "bhayanaka": 2,
+    "raudra": 1
+   }
+  },
+  {
+   "id": "nirveda",
+   "label": "Nirveda · weariness",
+   "w": {
+    "bibhatsa": 2,
+    "karuna": 1
+   }
+  },
+  {
+   "id": "amarsha",
+   "label": "Amarsha · indignation",
+   "w": {
+    "raudra": 2,
+    "vira": 1
+   }
+  }
+ ],
+ "rasa": {
+  "hasya": {
+   "name": "Hasya",
+   "gloss": "the comic",
+   "colour": "#f4f1ea",
+   "bharata": "sita (white)",
+   "story": "She called three times because your post hit the family group. Mausi has forwarded it forty times. Papa wants to know what ‘leveraging synergies’ means."
+  },
+  "shringara": {
+   "name": "Shringara",
+   "gloss": "the erotic, love",
+   "colour": "#1f2b66",
+   "bharata": "shyama (dark blue-black)",
+   "story": "It was never Maa. That contact has been saved as ‘Maa’ since second year. Ananya still has your hoodie and wants to know if you landed."
+  },
+  "karuna": {
+   "name": "Karuna",
+   "gloss": "the pathetic, grief",
+   "colour": "#8e9096",
+   "bharata": "kapota (dove-grey)",
+   "story": "Papa shut the shop today, after twenty-six years. She waited until your last interview was over to tell you."
+  },
+  "raudra": {
+   "name": "Raudra",
+   "gloss": "the furious",
+   "colour": "#c3161c",
+   "bharata": "rakta (red)",
+   "story": "Sharma uncle told the whole colony your offer was ‘only day two’. She called to ask if it was true. You redial with your jaw set."
+  },
+  "vira": {
+   "name": "Vira",
+   "gloss": "the heroic",
+   "colour": "#d99a22",
+   "bharata": "gaura (golden)",
+   "story": "The bank cleared the loan papers. Your first salary goes to the EMI, and the second one to her knee surgery. You sit up straight."
+  },
+  "bhayanaka": {
+   "name": "Bhayanaka",
+   "gloss": "the terrible, fear",
+   "colour": "#050505",
+   "bharata": "krishna (black)",
+   "story": "Three calls in four minutes. Maa never calls twice. The cab goes under the flyover and the signal drops before you can call back."
+  },
+  "bibhatsa": {
+   "name": "Bibhatsa",
+   "gloss": "the odious",
+   "colour": "#2152c4",
+   "bharata": "nila (blue)",
+   "story": "She has forwarded your biodata again. Your CTC is typed in bold under your photo. Three aunties have replied with ‘good match’."
+  },
+  "adbhuta": {
+   "name": "Adbhuta",
+   "gloss": "the marvellous",
+   "colour": "#f2d01c",
+   "bharata": "pita (yellow)",
+   "story": "She is calling from the airport. Her first flight, booked without telling anyone. She is at Gate 14 with a steel tiffin of aloo puri."
+  },
+  "rasabhasa": {
+   "name": "Rasabhasa",
+   "gloss": "a semblance of rasa",
+   "colour": "#7a7a7a",
+   "bharata": "none: the signs do not agree",
+   "story": "Your face says one thing and the moment says another. The scene almost means something, then it doesn’t."
+  },
+  "shanta": {
+   "name": "Shanta",
+   "gloss": "the tranquil",
+   "colour": "#e6e1d3",
+   "bharata": "none (added by Abhinavagupta)",
+   "story": "You let it ring. The city keeps going past the window. Nothing is missing."
+  }
+ },
+ "counts": {
+  "karuna": 15,
+  "rasabhasa": 43,
+  "hasya": 11,
+  "vira": 13,
+  "raudra": 5,
+  "bhayanaka": 8,
+  "bibhatsa": 9,
+  "shringara": 8,
+  "adbhuta": 13
+ },
+ "combos": {
+  "rain+tears+smriti": "karuna",
+  "rain+tears+harsha": "karuna",
+  "rain+tears+shanka": "karuna",
+  "rain+tears+nirveda": "karuna",
+  "rain+tears+amarsha": "karuna",
+  "rain+laugh+smriti": "rasabhasa",
+  "rain+laugh+harsha": "hasya",
+  "rain+laugh+shanka": "rasabhasa",
+  "rain+laugh+nirveda": "rasabhasa",
+  "rain+laugh+amarsha": "rasabhasa",
+  "rain+fist+smriti": "rasabhasa",
+  "rain+fist+harsha": "vira",
+  "rain+fist+shanka": "rasabhasa",
+  "rain+fist+nirveda": "rasabhasa",
+  "rain+fist+amarsha": "raudra",
+  "rain+freeze+smriti": "bhayanaka",
+  "rain+freeze+harsha": "rasabhasa",
+  "rain+freeze+shanka": "bhayanaka",
+  "rain+freeze+nirveda": "bhayanaka",
+  "rain+freeze+amarsha": "bhayanaka",
+  "rain+away+smriti": "rasabhasa",
+  "rain+away+harsha": "rasabhasa",
+  "rain+away+shanka": "rasabhasa",
+  "rain+away+nirveda": "bibhatsa",
+  "rain+away+amarsha": "rasabhasa",
+  "diwali+tears+smriti": "shringara",
+  "diwali+tears+harsha": "rasabhasa",
+  "diwali+tears+shanka": "shringara",
+  "diwali+tears+nirveda": "rasabhasa",
+  "diwali+tears+amarsha": "shringara",
+  "diwali+laugh+smriti": "shringara",
+  "diwali+laugh+harsha": "hasya",
+  "diwali+laugh+shanka": "hasya",
+  "diwali+laugh+nirveda": "hasya",
+  "diwali+laugh+amarsha": "hasya",
+  "diwali+fist+smriti": "rasabhasa",
+  "diwali+fist+harsha": "vira",
+  "diwali+fist+shanka": "rasabhasa",
+  "diwali+fist+nirveda": "vira",
+  "diwali+fist+amarsha": "rasabhasa",
+  "diwali+freeze+smriti": "rasabhasa",
+  "diwali+freeze+harsha": "adbhuta",
+  "diwali+freeze+shanka": "bhayanaka",
+  "diwali+freeze+nirveda": "adbhuta",
+  "diwali+freeze+amarsha": "adbhuta",
+  "diwali+away+smriti": "shringara",
+  "diwali+away+harsha": "shringara",
+  "diwali+away+shanka": "shringara",
+  "diwali+away+nirveda": "bibhatsa",
+  "diwali+away+amarsha": "shringara",
+  "offer+tears+smriti": "karuna",
+  "offer+tears+harsha": "rasabhasa",
+  "offer+tears+shanka": "karuna",
+  "offer+tears+nirveda": "karuna",
+  "offer+tears+amarsha": "karuna",
+  "offer+laugh+smriti": "rasabhasa",
+  "offer+laugh+harsha": "rasabhasa",
+  "offer+laugh+shanka": "rasabhasa",
+  "offer+laugh+nirveda": "rasabhasa",
+  "offer+laugh+amarsha": "vira",
+  "offer+fist+smriti": "vira",
+  "offer+fist+harsha": "vira",
+  "offer+fist+shanka": "vira",
+  "offer+fist+nirveda": "vira",
+  "offer+fist+amarsha": "vira",
+  "offer+freeze+smriti": "rasabhasa",
+  "offer+freeze+harsha": "adbhuta",
+  "offer+freeze+shanka": "bhayanaka",
+  "offer+freeze+nirveda": "rasabhasa",
+  "offer+freeze+amarsha": "rasabhasa",
+  "offer+away+smriti": "rasabhasa",
+  "offer+away+harsha": "rasabhasa",
+  "offer+away+shanka": "bibhatsa",
+  "offer+away+nirveda": "bibhatsa",
+  "offer+away+amarsha": "bibhatsa",
+  "likes+tears+smriti": "karuna",
+  "likes+tears+harsha": "rasabhasa",
+  "likes+tears+shanka": "rasabhasa",
+  "likes+tears+nirveda": "karuna",
+  "likes+tears+amarsha": "rasabhasa",
+  "likes+laugh+smriti": "hasya",
+  "likes+laugh+harsha": "hasya",
+  "likes+laugh+shanka": "hasya",
+  "likes+laugh+nirveda": "hasya",
+  "likes+laugh+amarsha": "hasya",
+  "likes+fist+smriti": "raudra",
+  "likes+fist+harsha": "vira",
+  "likes+fist+shanka": "raudra",
+  "likes+fist+nirveda": "raudra",
+  "likes+fist+amarsha": "raudra",
+  "likes+freeze+smriti": "adbhuta",
+  "likes+freeze+harsha": "adbhuta",
+  "likes+freeze+shanka": "bhayanaka",
+  "likes+freeze+nirveda": "adbhuta",
+  "likes+freeze+amarsha": "adbhuta",
+  "likes+away+smriti": "rasabhasa",
+  "likes+away+harsha": "rasabhasa",
+  "likes+away+shanka": "bibhatsa",
+  "likes+away+nirveda": "bibhatsa",
+  "likes+away+amarsha": "bibhatsa",
+  "pass+tears+smriti": "karuna",
+  "pass+tears+harsha": "adbhuta",
+  "pass+tears+shanka": "karuna",
+  "pass+tears+nirveda": "karuna",
+  "pass+tears+amarsha": "karuna",
+  "pass+laugh+smriti": "rasabhasa",
+  "pass+laugh+harsha": "hasya",
+  "pass+laugh+shanka": "rasabhasa",
+  "pass+laugh+nirveda": "rasabhasa",
+  "pass+laugh+amarsha": "rasabhasa",
+  "pass+fist+smriti": "vira",
+  "pass+fist+harsha": "vira",
+  "pass+fist+shanka": "rasabhasa",
+  "pass+fist+nirveda": "vira",
+  "pass+fist+amarsha": "rasabhasa",
+  "pass+freeze+smriti": "adbhuta",
+  "pass+freeze+harsha": "adbhuta",
+  "pass+freeze+shanka": "bhayanaka",
+  "pass+freeze+nirveda": "adbhuta",
+  "pass+freeze+amarsha": "adbhuta",
+  "pass+away+smriti": "rasabhasa",
+  "pass+away+harsha": "rasabhasa",
+  "pass+away+shanka": "rasabhasa",
+  "pass+away+nirveda": "bibhatsa",
+  "pass+away+amarsha": "rasabhasa"
+ }
+}

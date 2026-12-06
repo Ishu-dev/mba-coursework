@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DAY ZERO</title>
+<link rel="stylesheet" href="host.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="shake">
+      <div id="world">
+
+        <section class="face" id="face-board" aria-label="The board">
+          <div class="grid-bg" aria-hidden="true"></div>
+          <div class="mood-glow" aria-hidden="true"></div>
+
+          <header id="topbar">
+            <div class="tb-left">
+              <span class="wordmark"><i class="wm-mark" aria-hidden="true"></i><span class="wm-text">DAY ZERO</span></span>
+            </div>
+            <ol id="weektrack" aria-label="Weeks"></ol>
+            <div class="tb-right">
+              <span id="countdown" class="mono"></span>
+              <span class="tb-sep" aria-hidden="true"></span>
+              <span id="roomcode" class="mono"></span>
+              <span class="tb-sep" aria-hidden="true"></span>
+              <span id="netstat" class="mono"><i class="dot" aria-hidden="true"></i><b id="players">0</b> <span id="players-label">players</span></span>
+            </div>
+          </header>
+
+          <aside id="chat" aria-label="Batch group chat">
+            <div class="chat-head">
+              <div class="chat-avatar" aria-hidden="true"></div>
+              <div class="chat-titles">
+                <div class="chat-title" id="chat-title"></div>
+                <div class="chat-sub mono" id="chat-sub"></div>
+              </div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-list" id="chatlist"></div>
+            </div>
+            <div class="chat-typing" id="chat-typing" aria-hidden="true"></div>
+            <div class="chat-foot" aria-hidden="true"><span class="chat-input">Message</span></div>
+          </aside>
+
+          <main id="center"></main>
+
+          <aside id="board" aria-label="Scoreboard">
+            <div class="board-head">
+              <span class="mono board-label" id="board-label">SHORTLISTS</span>
+              <span class="mono board-week" id="board-week"></span>
+            </div>
+            <div class="rows" id="rows"></div>
+          </aside>
+
+          <footer id="ticker" aria-hidden="true">
+            <div class="tk-label mono" id="tk-label">RUMOURS</div>
+            <div class="tk-track"><div class="tk-strip" id="tkstrip"></div></div>
+          </footer>
+
+          <div id="full"></div>
+        </section>
+
+        <section class="face" id="face-life" aria-label="The life">
+          <div class="life-bg" aria-hidden="true"></div>
+          <div id="life"></div>
+        </section>
+
+      </div>
+      <div id="fx" aria-hidden="true"></div>
+      <div id="overlays"></div>
+    </div>
+    <div id="controls" aria-label="Presenter controls"></div>
+  </div>
+</div>
+<script src="content.js"></script>
+<script src="walk.js"></script>
+<script src="sprites.js"></script>
+<script src="map.js"></script>
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="net.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

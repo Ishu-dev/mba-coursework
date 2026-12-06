@@ -1,0 +1,19 @@
+:: Start [title] {"position":"100,100"}
+{(set: $trust to 0)(set: $share to 70)(set: $dshare to 0)(set: $timeouts to 0)(set: $mom to 0)
+(set: $c1 to "")(set: $c2 to "")(set: $c3 to "")(set: $f1 to "")(set: $f2 to "")(set: $f3 to "")
+(set: $m1 to "")(set: $m2 to "")(set: $m3 to "")(set: $tanvi to "none")(set: $labfriend to false)
+(set: $shown to false)(set: $qr to false)(set: $envelope to "")
+<div class="scene img-title"></div>
+<div class="title-card">
+<div class="kicker">A GAME IN THREE NIGHTS</div>
+<div class="logo">TWO MINUTES</div>
+<p class="sub">You run crisis response at Nestlé India.<br>Every decision gets two minutes. Same as the noodles.</p>
+<div class="howto">
+<p><b>THE CLOCK</b> Each night you get 2:00. If it runs out, a committee decides for you. Committees are not fast.</p>
+<p><b>TWO SCORES</b> Market share is on screen. Public trust is hidden. Both are being counted, and they rarely move together.</p>
+<p><b>YOUR MOTHER</b> She will text. Replying costs thirty seconds of the clock.</p>
+<p><b>8 ENDINGS</b> Some doors only open if you made certain choices years earlier. A second playthrough will not look like the first.</p>
+</div>
+<div class="endings-tracker"></div>
+</div>
+<div class="cards one"><div class="card">[[CLOCK IN->Night 1]]</div></div>}
