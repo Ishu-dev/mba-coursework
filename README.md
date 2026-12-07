@@ -26,3 +26,7 @@ The Term 4 projects were built as code and already live in their own repositorie
 - The case decks reproduce exhibits from Harvard Business School cases for discussion. The cases themselves belong to HBS and are not here.
 - The X-Culture report and write-ups come from a four-person international team. Teammates and interviewees appear as "Teammate A", "Interviewee 1" and so on.
 - Playable builds are in the `game` and `deploy` folders. Open `index.html` in a browser.
+
+## Competitions
+
+- [The Ken Case Competition 2026: Sankalp](competitions/the-ken-great-rewiring/)
